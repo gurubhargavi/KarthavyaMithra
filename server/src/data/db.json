@@ -1,0 +1,277 @@
+{
+  "users": [
+    {
+      "uid": "user-1",
+      "email": "leader@kartavya.org",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Aditya Sharma",
+      "bio": "Youth Community Leader passionate about education and rural development.",
+      "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
+      "skills": [
+        "Teaching",
+        "Public Speaking",
+        "Event Management"
+      ],
+      "interests": [
+        "Education",
+        "Rural Development",
+        "Sports"
+      ],
+      "role": "Community Leader",
+      "rank": "Gold",
+      "badges": [
+        "Community Starter",
+        "Education Mentor",
+        "Consistency Star"
+      ],
+      "impactScore": 420,
+      "volunteerHours": 35
+    },
+    {
+      "uid": "user-2",
+      "email": "ngo@impact.org",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Green Earth NGO",
+      "bio": "An organization dedicated to environmental sustainability and conservation efforts.",
+      "avatar": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=150",
+      "skills": [
+        "Environmental Science",
+        "Afforestation",
+        "Waste Management"
+      ],
+      "interests": [
+        "Environment",
+        "Technology"
+      ],
+      "role": "NGO",
+      "rank": "Platinum",
+      "badges": [
+        "Volunteer Hero",
+        "Green Champion",
+        "Impact Leader"
+      ],
+      "impactScore": 850,
+      "volunteerHours": 120
+    },
+    {
+      "uid": "user-3",
+      "email": "volunteer@gmail.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Rohan Patel",
+      "bio": "Undergrad student looking to contribute to local clean-up and teaching initiatives.",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+      "skills": [
+        "Basic Coding",
+        "Mentoring"
+      ],
+      "interests": [
+        "Education",
+        "Environment",
+        "Health"
+      ],
+      "role": "User",
+      "rank": "Silver",
+      "badges": [
+        "Volunteer Hero"
+      ],
+      "impactScore": 180,
+      "volunteerHours": 15
+    }
+  ],
+  "communities": [
+    {
+      "id": "community-1",
+      "name": "Green Warriors Guild",
+      "description": "A community for planting trees, cleaning beaches, and running eco-awareness workshops.",
+      "category": "Environment",
+      "bannerUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
+      "createdBy": "user-2",
+      "membersCount": 24,
+      "members": [
+        "user-1",
+        "user-2",
+        "user-3"
+      ],
+      "leaders": [
+        "user-2"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-1",
+          "userId": "user-1",
+          "userName": "Aditya Sharma",
+          "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
+          "content": "Hey team! Do we have enough gloves for the cleanup event on Saturday?",
+          "createdAt": "2026-06-20T12:37:21.520Z"
+        },
+        {
+          "id": "dsc-2",
+          "userId": "user-2",
+          "userName": "Green Earth NGO",
+          "userAvatar": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=150",
+          "content": "Yes Aditya, we ordered 30 extra pairs yesterday. They should be delivered by Friday!",
+          "createdAt": "2026-06-20T13:37:21.522Z"
+        }
+      ],
+      "createdAt": "2026-06-20T14:37:21.522Z"
+    },
+    {
+      "id": "community-2",
+      "name": "Teach for Tomorrow",
+      "description": "Mentoring and teaching kids in underserved community centers and rural schools.",
+      "category": "Education",
+      "bannerUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600",
+      "createdBy": "user-1",
+      "membersCount": 18,
+      "members": [
+        "user-1",
+        "user-3"
+      ],
+      "leaders": [
+        "user-1"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-3",
+          "userId": "user-3",
+          "userName": "Rohan Patel",
+          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "content": "Does anyone have the Math textbook chapter 5 syllabus? Preparing slides for tutoring.",
+          "createdAt": "2026-06-20T10:37:21.522Z"
+        }
+      ],
+      "createdAt": "2026-06-20T14:37:21.522Z"
+    },
+    {
+      "id": "community-3",
+      "name": "Tech4Good Labs",
+      "description": "Using technology, coding, and design to solve challenges for local NGOs and social issues.",
+      "category": "Technology",
+      "bannerUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600",
+      "createdBy": "user-2",
+      "membersCount": 12,
+      "members": [
+        "user-2",
+        "user-3"
+      ],
+      "leaders": [
+        "user-2"
+      ],
+      "discussions": [],
+      "createdAt": "2026-06-20T14:37:21.522Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "activity-1",
+      "title": "Mega Tree Plantation Drive",
+      "description": "Planting 100 saplings in the urban park block. Join us for a green tomorrow!",
+      "date": "2026-06-23",
+      "location": "Central Urban Park, Sector 4",
+      "organizerId": "user-2",
+      "category": "Tree Plantation",
+      "participants": [
+        "user-1",
+        "user-3"
+      ],
+      "maxParticipants": 30,
+      "status": "upcoming",
+      "treesPlanted": 100,
+      "teachingHours": 0,
+      "communityId": "community-1"
+    },
+    {
+      "id": "activity-2",
+      "title": "Math & Science Weekend Tutoring",
+      "description": "Tutor high school children in the basic science concepts. Notes will be provided.",
+      "date": "2026-06-21",
+      "location": "Asha Community Center, West Gate",
+      "organizerId": "user-1",
+      "category": "Teaching Children",
+      "participants": [
+        "user-3"
+      ],
+      "maxParticipants": 10,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 4,
+      "communityId": "community-2"
+    },
+    {
+      "id": "activity-3",
+      "title": "Community Cleaning & Waste Segregation",
+      "description": "Help clean up local market waste and educate shopkeepers on recycling techniques.",
+      "date": "2026-06-18",
+      "location": "Main Market Square",
+      "organizerId": "user-2",
+      "category": "Community Clean-up",
+      "participants": [
+        "user-3"
+      ],
+      "maxParticipants": 20,
+      "status": "completed",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-1"
+    }
+  ],
+  "participations": [
+    {
+      "id": "part-1",
+      "userId": "user-3",
+      "activityId": "activity-3",
+      "status": "completed",
+      "hoursLogged": 4,
+      "feedback": "Great experience cleaning the market!"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "recipientId": "user-3",
+      "title": "Welcome to KartavyaMithra!",
+      "message": "Start exploring communities and activities to make an impact.",
+      "type": "new_event",
+      "read": false,
+      "createdAt": "2026-06-20T14:37:21.522Z"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "badge-1",
+      "name": "Community Starter",
+      "description": "Created or joined your first community.",
+      "icon": "Users"
+    },
+    {
+      "id": "badge-2",
+      "name": "Volunteer Hero",
+      "description": "Completed at least 3 activities.",
+      "icon": "Heart"
+    },
+    {
+      "id": "badge-3",
+      "name": "Impact Leader",
+      "description": "Logged over 50 service hours.",
+      "icon": "Award"
+    },
+    {
+      "id": "badge-4",
+      "name": "Green Champion",
+      "description": "Planted 10 or more trees.",
+      "icon": "Leaf"
+    },
+    {
+      "id": "badge-5",
+      "name": "Education Mentor",
+      "description": "Taught children for over 10 hours.",
+      "icon": "BookOpen"
+    },
+    {
+      "id": "badge-6",
+      "name": "Consistency Star",
+      "description": "Participated in events 4 weeks in a row.",
+      "icon": "Sparkles"
+    }
+  ]
+}

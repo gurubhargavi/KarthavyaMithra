@@ -1,211 +1,373 @@
-# KartavyaMithra - Youth Social Impact Platform
 
-> **Tagline:** "Transforming Free Time Into Meaningful Social Impact"
+# KartavyaMithra
 
-**KartavyaMithra** is a youth-centric community and social impact collaboration ecosystem designed to transform screen time into real-world social upliftment. The platform connects youth volunteers, student leaders, and NGOs to collaborate on tree plantation drives, blood donations, tutoring, clean-ups, and technology assistance programs.
+> Transforming Free Time Into Meaningful Social Impact
 
----
+KartavyaMithra is a full-stack community engagement and volunteer management platform that connects students, volunteers, NGOs, and community leaders through meaningful social impact activities.
 
-## 🎨 Theme & Premium Design System
-
-Inspired by modern design interfaces (Linear, Headspace, Notion), the platform features a warm, minimalist, and highly human-centered palette:
-- **Background:** `#FAF7F2` (Warm linen canvas)
-- **Primary Accent:** `#C96A28` (Terracotta orange for active buttons, branding, and emphasis)
-- **Secondary Accent:** `#8B5E3C` (Clay brown for borders and secondary controls)
-- **Dark Text:** `#2D2A26` (Charcoal brown for premium readability)
-- **Accent Cream:** `#E8DCCF` (Warm cream for hover states and card backgrounds)
-- **White:** `#FFFFFF` (Pure white for floating layouts)
-- **Typography:**
-  - Headings: `Playfair Display` (Elegant serif)
-  - Body: `Inter` (Sleek sans-serif)
+The platform enables users to discover volunteering opportunities, join communities, track contributions, earn recognition through gamification, and create measurable impact in society.
 
 ---
 
-## ⚙️ Core Technical Features
+## Problem Statement
 
-1. **Dual-Mode Data & Mock Engine:**
-   To make this repository instantly reviewable and testable without setting up external accounts, it operates in a dual database state.
-   - **Production Mode:** Connects to Firebase Authentication and Firestore.
-   - **Mock Mode (Default Fallback):** Activates automatically if Firebase variables are not set. It uses a local JSON-based datastore file (`server/data/db.json`) and signs local JWT tokens via `bcryptjs` and `jsonwebtoken`. This allows developers, recruiters, or hackathon judges to clone and run the app immediately with zero configuration!
+Many young people want to contribute to social causes but struggle to discover opportunities, connect with like-minded individuals, and track their impact.
 
-2. **Smart Recommendation Matchmaker:**
-   A client-side recommendation engine matching user interests, user skills, and community categories to upcoming volunteer opportunities.
+Organizations and NGOs also face challenges in recruiting volunteers, managing events, and measuring community engagement.
 
-3. **Gamification & Ranks:**
-   Enrolls volunteers into rank tiers based on their contributions:
-   - **Bronze:** (0-100 pts)
-   - **Silver:** (101-300 pts)
-   - **Gold:** (301-600 pts)
-   - **Platinum:** (601+ pts)
-   - **Formula:** `Impact Points = (Volunteer Hours * 10) + (Activities Completed * 20) + (Community Creation * 50)`
-   - **Badges:** Earn specific badges like *Green Champion* (for planting trees) or *Education Mentor* (for tutoring children) when activities are approved by organizers.
-
-4. **NGO Collaboration Center:**
-   NGO profiles get access to specialized dashboard tabs to create activities, post volunteer tasks, monitor enrollments, approve logged service hours, and view aggregated metrics (e.g. trees planted, teaching hours completed).
-
-5. **Security & Role-Based Access Controls:**
-   Token-based verification restricts specific routes (like creating/completing activities) to users with `NGO`, `Community Leader`, or `Admin` authorization credentials.
+KartavyaMithra bridges this gap by providing a centralized platform for volunteering, collaboration, and impact tracking.
 
 ---
 
-## 🏗️ Architecture Design
+## Key Features
 
-```mermaid
-graph TD
-    %% Frontend Layer
-    subgraph Client [Vite + React.js Frontend]
-        App[App.jsx Routing]
-        AuthCtx[AuthContext Session]
-        NotifCtx[NotificationsContext]
-        Navbar[Premium Navbar]
-        Home[Home.jsx Page]
-        Dash[Dashboard.jsx Page]
-        Comm[Communities.jsx Hub]
-        Act[Activities.jsx Portal]
-        Imp[Impact.jsx Charts]
-        Prof[Profile.jsx Settings]
-    end
+### Volunteer Management
+- Browse volunteer opportunities
+- Register for activities
+- Track participation history
+- Monitor impact contributions
 
-    %% Network API Layer
-    Client -- Fetch API + JWT Headers --> API[Express.js Gateway]
+### Community Platform
+- Join interest-based communities
+- Connect with volunteers
+- Create and manage communities
+- Community activity feeds
 
-    %% Backend Layer
-    subgraph Server [Node.js + Express.js Backend]
-        Router[API Route Controllers]
-        AuthMW[Auth & Role Middlewares]
-        DBConfig[db.js Dual Mode Connector]
-    end
+### NGO & Organizer Dashboard
+- Create volunteer activities
+- Manage participants
+- Approve volunteer contributions
+- Track event analytics
 
-    API --> Router
-    Router --> AuthMW
-    AuthMW --> DBConfig
+### Impact Tracking
+- Volunteer hours tracking
+- Activity completion records
+- Community contribution metrics
+- Personal impact dashboard
 
-    %% Storage Layer
-    subgraph Storage [Storage Engine]
-        Firestore[(Firebase Firestore)]
-        MockDB[(Local db.json Database)]
-    end
+### Gamification System
+- Points and rewards
+- Achievement badges
+- Volunteer rankings
+- Community leaderboards
 
-    DBConfig -- "If env variables present" --> Firestore
-    DBConfig -- "Fallback if env empty" --> MockDB
+### Authentication & Security
+- Secure JWT Authentication
+- Password hashing using bcrypt
+- Protected API routes
+- Role-Based Access Control (RBAC)
+
+### Responsive Design
+- Mobile-first design
+- Tablet support
+- Desktop optimization
+- Accessible user interface
+
+---
+
+## Tech Stack
+
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- React Router
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MongoDB Atlas
+
+### Authentication
+- JWT (JSON Web Tokens)
+- bcrypt.js
+
+### Deployment
+- Vercel (Frontend)
+- Render (Backend)
+- MongoDB Atlas (Database)
+
+### Development Tools
+- Git
+- GitHub
+- VS Code
+- Postman
+
+---
+
+## System Architecture
+
+```text
+Frontend (React + Vite)
+        |
+        v
+REST API (Express.js)
+        |
+        v
+Authentication Layer (JWT)
+        |
+        v
+MongoDB Atlas Database
 ```
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
-```
-KartavyaMithra/
-├── client/                     # Vite + React Frontend
-│   ├── public/
-│   │   └── assets/             # Generated illustrations (students, volunteers)
-│   ├── src/
-│   │   ├── components/
-│   │   │   └── Navbar.jsx      # Sticky navbar with mobile drawers and notifications
-│   │   ├── context/
-│   │   │   ├── AuthContext.jsx # Auth state, credentials & Google login flow
-│   │   │   └── NotificationsContext.jsx
-│   │   ├── pages/
-│   │   │   ├── Home.jsx        # Landing page with stats, mission, and CTA
-│   │   │   ├── Dashboard.jsx   # Stats widgets, schedules & NGO manager tabs
-│   │   │   ├── Communities.jsx # Filterable social groups
-│   │   │   ├── Activities.jsx  # Volunteer enrollments, creations & completions
-│   │   │   ├── Impact.jsx      # Recharts visualizations, gamification & leaderboards
-│   │   │   ├── Profile.jsx     # Tag editor for skills/interests & badges overview
-│   │   │   ├── Login.jsx
-│   │   │   └── Register.jsx
-│   │   ├── utils/
-│   │   │   └── api.js          # Unified fetch services wrapper
-│   │   ├── App.jsx             # Main Router and protected route guards
-│   │   ├── index.css           # Tailwind v4 imports, global font family rules
-│   │   └── main.jsx
-│   ├── postcss.config.js       # PostCSS Tailwind wrapper
+```text
+KartavyaMithra
+│
+├── client
+│   ├── public
+│   ├── src
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── context
+│   │   ├── hooks
+│   │   ├── services
+│   │   └── utils
 │   └── package.json
 │
-└── server/                     # Node.js + Express Backend
-    ├── config/
-    │   └── db.js               # Firebase and local JSON storage fallback router
-    ├── middleware/
-    │   └── auth.js             # JWT decoder & permission checks
-    ├── routes/
-    │   ├── auth.js             # Signin, profile updates, and syncing
-    │   ├── communities.js      # Community join, leave, list, search
-    │   ├── activities.js       # Activity registers, completions, recommendations
-    │   ├── ngo.js              # NGO metrics & hour approvals
-    │   ├── leaderboard.js      # Aggregates scores for volunteer tables
-    │   └── notifications.js    # Unread counters
-    ├── data/
-    │   └── db.json             # Autogenerated mock datastore
-    ├── server.js               # Express configurations & healthy checks
-    └── package.json
+├── server
+│   ├── config
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── controllers
+│   ├── services
+│   └── server.js
+│
+└── README.md
 ```
 
 ---
 
-## 🚀 Installation & Local Running
+## User Roles
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) installed (v16+ recommended)
+### Volunteer
+- Join activities
+- Join communities
+- Track progress
+- Earn badges
 
-### 1. Start the Backend Server
-1. Navigate to the server folder:
-   ```bash
-   cd server
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the server:
-   ```bash
-   npm start
-   ```
-   *The console will log:*
-   ```text
-   ===================================================
-    KartavyaMithra Backend Server running on port 5000
-   ===================================================
-   ```
-   *(It will automatically create `server/data/db.json` preloaded with mock users, communities, and activities. You do not need to configure anything else to test locally!)*
+### Community Leader
+- Manage communities
+- Organize activities
+- Approve participation
 
-### 2. Start the Frontend Client
-1. Open a new terminal and navigate to the client folder:
-   ```bash
-   cd client
-   ```
-2. Run in development mode:
-   ```bash
-   npm run dev
-   ```
-3. Open your browser and navigate to `http://localhost:5173`
+### NGO
+- Create campaigns
+- Recruit volunteers
+- Track impact metrics
+
+### Admin
+- Platform management
+- User moderation
+- Analytics monitoring
 
 ---
 
-## 👤 Verification Credentials (Instant Login)
+## Database Design
 
-Use these accounts preloaded in mock mode to explore different platform user privileges:
+### Users Collection
 
-| Email | Password | Role / Account Type | Key Action |
-| :--- | :--- | :--- | :--- |
-| `volunteer@gmail.com` | `password123` | **Volunteer (User)** | Enroll in activities, join communities, level up ranks. |
-| `leader@kartavya.org` | `password123` | **Community Leader** | Create communities, host activities. |
-| `ngo@impact.org` | `password123` | **NGO Organization** | Host activities, approve volunteer hours, check metrics. |
+```json
+{
+  "name": "Bhargavi",
+  "email": "user@email.com",
+  "password": "hashed_password",
+  "role": "volunteer",
+  "skills": [],
+  "points": 0,
+  "badges": []
+}
+```
 
-*(Or register a brand new account and select your role!)*
+### Activities Collection
+
+```json
+{
+  "title": "Tree Plantation Drive",
+  "description": "Community plantation activity",
+  "date": "2026-07-15",
+  "location": "Nellore",
+  "participants": []
+}
+```
+
+### Communities Collection
+
+```json
+{
+  "name": "Green Warriors",
+  "description": "Environmental community",
+  "members": []
+}
+```
 
 ---
 
-## 🌍 Connecting Production Firebase (Optional)
+## Installation Guide
 
-To switch the platform to live production data, create a `.env` file in the `server` directory with your Firebase Admin Service credentials:
+### Clone Repository
+
+```bash
+git clone https://github.com/gurubhargavi/KarthavyaMithra.git
+```
+
+### Navigate Into Project
+
+```bash
+cd KarthavyaMithra
+```
+
+---
+
+## Backend Setup
+
+```bash
+cd server
+npm install
+```
+
+Create `.env`
+
 ```env
 PORT=5000
-FIREBASE_SERVICE_ACCOUNT_JSON='{ "type": "service_account", "project_id": "your-id", ... }'
-FIREBASE_DATABASE_URL=https://your-project.firebaseio.com
-JWT_SECRET=use-a-strong-secret-key
+
+MONGODB_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
 ```
 
-And configure your frontend API URL inside the `client` directory using a `.env` file:
-```env
-VITE_API_URL=http://localhost:5000/api
+Start Backend
+
+```bash
+npm run dev
 ```
+
+Backend Running At
+
+```text
+http://localhost:5000
+```
+
+---
+
+## Frontend Setup
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Frontend Running At
+
+```text
+http://localhost:5173
+```
+
+---
+
+## API Endpoints
+
+### Authentication
+
+```http
+POST /api/auth/register
+POST /api/auth/login
+GET  /api/auth/profile
+```
+
+### Activities
+
+```http
+GET    /api/activities
+POST   /api/activities
+PUT    /api/activities/:id
+DELETE /api/activities/:id
+```
+
+### Communities
+
+```http
+GET    /api/communities
+POST   /api/communities
+PUT    /api/communities/:id
+DELETE /api/communities/:id
+```
+
+---
+
+## Future Enhancements
+
+- AI-powered volunteer recommendations
+- Real-time notifications
+- Event attendance verification
+- Certificate generation
+- Google Maps integration
+- NGO verification system
+- Mobile application
+- Analytics dashboard
+- Machine Learning impact insights
+
+---
+
+## Performance Goals
+
+- Fast page load times
+- Responsive UI across devices
+- Secure authentication flow
+- Scalable backend architecture
+- Cloud-ready deployment
+
+---
+
+## Deployment
+
+### Frontend
+Deploy using Vercel
+
+### Backend
+Deploy using Render
+
+### Database
+MongoDB Atlas
+
+---
+
+## Screenshots
+
+Add screenshots after deployment.
+
+### Home Page
+
+![Home](docs/home.png)
+
+### Activities
+
+![Activities](docs/activities.png)
+
+### Dashboard
+
+![Dashboard](docs/dashboard.png)
+
+---
+
+## Author
+
+**Bhargavi**
+
+Engineering Student | Full Stack Developer
+
+GitHub:
+https://github.com/gurubhargavi
+
+---
+
+## License
+
+This project is licensed under the MIT License.

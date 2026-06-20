@@ -3,12 +3,12 @@ const cors = require('cors');
 const morgan = require('morgan');
 require('dotenv').config();
 
-const authRoutes = require('./routes/auth');
-const communityRoutes = require('./routes/communities');
-const activityRoutes = require('./routes/activities');
-const ngoRoutes = require('./routes/ngo');
-const leaderboardRoutes = require('./routes/leaderboard');
-const notificationRoutes = require('./routes/notifications');
+const authRoutes = require('./src/routes/auth');
+const communityRoutes = require('./src/routes/communities');
+const activityRoutes = require('./src/routes/activities');
+const ngoRoutes = require('./src/routes/ngo');
+const leaderboardRoutes = require('./src/routes/leaderboard');
+const notificationRoutes = require('./src/routes/notifications');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -35,7 +35,7 @@ app.get('/health', (req, res) => {
   res.json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
-    databaseMode: require('./config/db').isFirebase() ? 'firebase' : 'mock-local'
+    databaseMode: require('./src/config/db').isFirebase() ? 'firebase' : 'mock-local'
   });
 });
 

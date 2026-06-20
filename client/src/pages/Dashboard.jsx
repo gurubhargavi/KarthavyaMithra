@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../utils/api';
+import { api } from '../services/api';
 import { motion } from 'framer-motion';
 import { 
   Award, Clock, Users, Flame, Plus, Check, MapPin, 

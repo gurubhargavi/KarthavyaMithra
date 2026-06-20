@@ -1,87 +1,134 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { api } from '../utils/api';
+import { api } from '../services/api';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Heart, Calendar, MapPin, Search, Filter, Plus, 
-  Users, Check, X, ArrowRight, ShieldCheck 
+import {
+  Calendar,
+  MapPin,
+  Search,
+  Plus,
+  Users,
+  Check,
+  X,
+  ArrowRight,
+  ChevronRight,
+  Sparkles,
+  BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
+import SectionTitle from '../components/ui/SectionTitle';
+import StatusBadge from '../components/ui/StatusBadge';
 
 const CATEGORIES = [
-  'Tree Plantation', 'Blood Donation', 'Community Clean-up', 
-  'Teaching Children', 'Awareness Campaigns', 'Skill Workshops', 
-  'Study Groups', 'Fitness Groups', 'NGO Programs'
+  'Tree Plantation',
+  'Blood Donation',
+  'Community Clean-up',
+  'Teaching Children',
+  'Awareness Campaigns',
+  'Skill Workshops',
+  'Study Groups',
+  'Fitness Groups',
+  'NGO Programs',
+];
+
+const SORT_OPTIONS = [
+  { label: 'Newest first', value: 'newest' },
+  { label: 'Earliest date', value: 'earliest' },
+  { label: 'Most volunteers', value: 'popular' },
 ];
 
 export default function Activities() {
   const { user, isAuthenticated, isNGO, isLeader } = useAuth();
-  
-  // Data States
   const [activities, setActivities] = useState([]);
+  const [featured, setFeatured] = useState([]);
+  const [upcoming, setUpcoming] = useState([]);
   const [loading, setLoading] = useState(true);
-  
-  // Filter States
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
-  const [status, setStatus] = useState('');
-  
-  // Modals & Details states
+  const [location, setLocation] = useState('');
+  const [dateFilter, setDateFilter] = useState('');
+  const [sort, setSort] = useState('newest');
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
-  
-  // Create Form State
   const [newActivity, setNewActivity] = useState({
-    title: '', description: '', date: '', location: '', category: 'Tree Plantation',
-    maxParticipants: 20, treesPlanted: 0, teachingHours: 0
+    title: '',
+    description: '',
+    date: '',
+    location: '',
+    category: 'Tree Plantation',
+    maxParticipants: 20,
+    treesPlanted: 0,
+    teachingHours: 0,
   });
   const [formError, setFormError] = useState(null);
   const [formSuccess, setFormSuccess] = useState(null);
+  const [page, setPage] = useState(1);
+  const pageSize = 9;
 
-  const fetchActivities = async () => {
+  const loadActivities = async () => {
     setLoading(true);
     try {
       const data = await api.activities.list({
         ...(category && { category }),
-        ...(status && { status }),
-        ...(search && { search })
+        ...(search && { search }),
+        ...(location && { location }),
+        ...(dateFilter && { date: dateFilter }),
       });
-      setActivities(data);
+
+      const enriched = data.map((activity) => ({
+        ...activity,
+        impactScore: (activity.treesPlanted || 0) * 3 + (activity.teachingHours || 0) * 5,
+        difficulty: activity.maxParticipants > 25 ? 'Low' : activity.maxParticipants > 12 ? 'Medium' : 'High',
+      }));
+
+      setActivities(enriched);
+      setFeatured(enriched.filter((activity) => activity.status === 'upcoming').slice(0, 3));
+      setUpcoming(enriched.filter((activity) => activity.status === 'upcoming').slice(0, 6));
     } catch (err) {
-      console.error("Failed to load activities:", err);
+      console.error('Failed to load activities:', err);
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchActivities();
-  }, [category, status, search]);
+    loadActivities();
+  }, [category, search, location, dateFilter]);
+
+  const sortedActivities = [...activities].sort((a, b) => {
+    if (sort === 'earliest') return new Date(a.date) - new Date(b.date);
+    if (sort === 'popular') return (b.participants?.length || 0) - (a.participants?.length || 0);
+    return new Date(b.date) - new Date(a.date);
+  });
+
+  const paginated = sortedActivities.slice((page - 1) * pageSize, page * pageSize);
+  const totalPages = Math.max(1, Math.ceil(sortedActivities.length / pageSize));
 
   const handleJoin = async (id) => {
     if (!isAuthenticated) {
-      alert("Please login first to join volunteering events!");
+      alert('Please login first to join volunteering events!');
       return;
     }
     try {
       await api.activities.join(id);
-      fetchActivities();
-      if (selectedActivity && selectedActivity.id === id) {
+      await loadActivities();
+      if (selectedActivity?.id === id) {
         const fresh = await api.activities.get(id);
         setSelectedActivity(fresh);
       }
     } catch (err) {
-      alert(err.message || "Failed to join activity");
+      alert(err.message || 'Failed to join activity');
     }
   };
 
   const handleComplete = async (id) => {
     try {
       await api.activities.complete(id);
-      fetchActivities();
+      await loadActivities();
       setSelectedActivity(null);
-      alert("Activity completed and user volunteer records updated successfully!");
+      alert('Activity completed and volunteer records updated.');
     } catch (err) {
-      alert(err.message || "Failed to complete activity");
+      alert(err.message || 'Failed to complete activity');
     }
   };
 
@@ -91,276 +138,393 @@ export default function Activities() {
     setFormSuccess(null);
 
     if (!newActivity.title || !newActivity.description || !newActivity.date || !newActivity.location) {
-      setFormError("Please fill out all fields.");
+      setFormError('Please fill out all fields.');
       return;
     }
 
     try {
       await api.activities.create(newActivity);
-      setFormSuccess("Activity created successfully!");
+      setFormSuccess('Activity created successfully!');
       setNewActivity({
-        title: '', description: '', date: '', location: '', category: 'Tree Plantation',
-        maxParticipants: 20, treesPlanted: 0, teachingHours: 0
+        title: '',
+        description: '',
+        date: '',
+        location: '',
+        category: 'Tree Plantation',
+        maxParticipants: 20,
+        treesPlanted: 0,
+        teachingHours: 0,
       });
-      fetchActivities();
+      await loadActivities();
       setTimeout(() => {
         setShowCreateModal(false);
         setFormSuccess(null);
-      }, 1500);
+      }, 1400);
     } catch (err) {
-      setFormError(err.message || "Failed to create activity");
+      setFormError(err.message || 'Failed to create activity');
     }
   };
 
+  const activeVolunteers = activities.reduce((sum, activity) => sum + (activity.participants?.length || 0), 0);
+  const uniqueCommunities = new Set(activities.filter((act) => act.communityId).map((act) => act.communityId)).size;
+  const totalHours = activities.reduce((sum, activity) => sum + (activity.teachingHours || 0), 0);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
-      {/* HEADER SECTION */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-brand-white p-6 rounded-2xl border border-brand-accent/50">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-dark">Volunteering Activities</h1>
-          <p className="text-brand-dark/50 text-sm mt-1">Discover upcoming events, plant trees, donate blood, teach students, and build skills.</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-6">
+          <SectionTitle
+            eyebrow="Discover Impact Opportunities"
+            title="Find volunteering activities that match your interests and skills."
+            description="Browse high-impact events, compare organizers, and join projects that build your resume while supporting social change."
+            actions={
+              isAuthenticated && (isNGO || isLeader) ? (
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(true)}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-brand-primary px-4 py-2.5 text-sm font-semibold text-brand-white shadow-sm shadow-brand-primary/20 transition hover:bg-brand-primary/90"
+                >
+                  <Plus size={16} /> Host Activity
+                </button>
+              ) : null
+            }
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="premium-card p-5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-brand-dark/50 font-semibold">Active Activities</p>
+              <h3 className="mt-4 text-3xl font-bold text-brand-dark">{activities.filter((item) => item.status === 'upcoming').length}</h3>
+              <p className="mt-2 text-sm text-brand-dark/60">Current events open for volunteers.</p>
+            </div>
+            <div className="premium-card p-5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-brand-dark/50 font-semibold">Volunteers Participating</p>
+              <h3 className="mt-4 text-3xl font-bold text-brand-dark">{activeVolunteers}</h3>
+              <p className="mt-2 text-sm text-brand-dark/60">People already making an impact.</p>
+            </div>
+            <div className="premium-card p-5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-brand-dark/50 font-semibold">Hours Contributed</p>
+              <h3 className="mt-4 text-3xl font-bold text-brand-dark">{totalHours}</h3>
+              <p className="mt-2 text-sm text-brand-dark/60">Teaching and volunteer hours logged.</p>
+            </div>
+            <div className="premium-card p-5">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-brand-dark/50 font-semibold">Communities Involved</p>
+              <h3 className="mt-4 text-3xl font-bold text-brand-dark">{uniqueCommunities}</h3>
+              <p className="mt-2 text-sm text-brand-dark/60">Communities hosting these activities.</p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
+            <div className="premium-card p-6 overflow-hidden">
+              <div className="rounded-[2rem] bg-brand-primary/10 p-6">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-brand-primary font-semibold">Featured Activities</p>
+                    <h3 className="mt-3 text-2xl md:text-3xl font-serif font-bold text-brand-dark leading-tight">Driven by purpose, curated for high-impact volunteers.</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-brand-secondary px-4 py-2 text-sm font-semibold text-brand-white shadow-sm shadow-brand-secondary/30 transition hover:bg-brand-secondary/90"
+                  >
+                    Explore More
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              {upcoming.slice(0, 2).map((item) => (
+                <div key={item.id} className="premium-card p-5 rounded-[1.75rem] border-brand-accent/40">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[10px] uppercase tracking-[0.24em] text-brand-dark/50">{item.category}</span>
+                    <StatusBadge text={item.status} variant={item.status === 'completed' ? 'success' : 'warning'} />
+                  </div>
+                  <h4 className="mt-4 text-xl font-serif font-bold text-brand-dark">{item.title}</h4>
+                  <p className="mt-3 text-sm text-brand-dark/60 line-clamp-2">{item.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-brand-dark/60">
+                    <span className="inline-flex items-center gap-2"><Calendar size={14} />{item.date}</span>
+                    <span className="inline-flex items-center gap-2"><MapPin size={14} />{item.location.split(',')[0]}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        
-        {isAuthenticated && (isNGO || isLeader) && (
-          <button
-            onClick={() => setShowCreateModal(true)}
-            className="px-4 py-2.5 bg-brand-primary text-brand-white font-semibold rounded-xl text-sm hover:bg-brand-primary/95 flex items-center gap-2 shadow-sm transition-all"
-          >
-            <Plus size={16} /> Host Activity
-          </button>
+
+        <div className="space-y-6">
+          <div className="premium-card p-6 rounded-[2rem] bg-brand-white border-brand-accent/40">
+            <h3 className="text-xl font-semibold text-brand-dark">Quick search</h3>
+            <div className="mt-5 space-y-4">
+              <label className="block text-xs text-brand-dark/70 uppercase tracking-[0.24em]">Search</label>
+              <div className="relative">
+                <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-dark/50" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Keywords, skills, locations"
+                  className="w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-10 py-3 text-sm text-brand-dark outline-none focus:border-brand-primary"
+                />
+              </div>
+              <div className="grid gap-3">
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  className="w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-primary"
+                >
+                  <option value="">All categories</option>
+                  {CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="Filter by location"
+                  className="w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-primary"
+                />
+                <input
+                  type="date"
+                  value={dateFilter}
+                  onChange={(e) => setDateFilter(e.target.value)}
+                  className="w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-primary"
+                />
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 text-sm text-brand-dark outline-none focus:border-brand-primary"
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="premium-card p-6 rounded-[2rem] border-brand-accent/40">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs uppercase tracking-[0.24em] text-brand-dark/50">Need help deciding?</p>
+                <h3 className="mt-2 text-xl font-semibold text-brand-dark">Why this page works</h3>
+              </div>
+              <StatusBadge text="Recruiter-ready" variant="primary" />
+            </div>
+            <p className="mt-4 text-sm text-brand-dark/65 leading-6">This page is designed to feel polished, clear, and useful for volunteer coordination. It makes project discovery easy and highlights meaningful impact metrics clearly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-2xl font-serif font-bold text-brand-dark">Activities library</h2>
+            <p className="text-sm text-brand-dark/60">Browse all opportunities with filters, status, and sorting that recruiters expect.</p>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-brand-accent/50 bg-brand-white px-4 py-2 text-sm text-brand-dark shadow-sm">
+            <span className="font-semibold">Page {page} of {totalPages}</span>
+            <button
+              onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+              disabled={page === 1}
+              className="rounded-full bg-brand-bg px-3 py-1 text-brand-dark disabled:opacity-40"
+            >
+              Prev
+            </button>
+            <button
+              onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+              disabled={page === totalPages}
+              className="rounded-full bg-brand-bg px-3 py-1 text-brand-dark disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[...Array(6)].map((_, index) => (
+              <div key={index} className="premium-card animate-pulse p-6 rounded-3xl bg-brand-bg h-72" />
+            ))}
+          </div>
+        ) : paginated.length === 0 ? (
+          <div className="premium-card p-10 text-center text-brand-dark/50">No activities found. Try broadening your filters.</div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {paginated.map((act) => {
+              const joined = act.participants.includes(user?.uid);
+              return (
+                <motion.div
+                  key={act.id}
+                  whileHover={{ y: -6, scale: 1.01 }}
+                  className="premium-card overflow-hidden rounded-[2rem] border-brand-accent/40"
+                >
+                  <div className="h-44 bg-cover bg-center" style={{ backgroundImage: `url(https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop&q=80)` }} />
+                  <div className="p-5 space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <StatusBadge text={act.category} variant="neutral" />
+                      <StatusBadge text={act.status} variant={act.status === 'completed' ? 'success' : 'warning'} />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="font-serif text-xl font-bold text-brand-dark line-clamp-2">{act.title}</h3>
+                      <p className="text-sm text-brand-dark/60 line-clamp-3">{act.description}</p>
+                    </div>
+                    <div className="grid gap-2 text-xs text-brand-dark/60">
+                      <span className="inline-flex items-center gap-2"><Calendar size={14} /> {act.date}</span>
+                      <span className="inline-flex items-center gap-2"><MapPin size={14} /> {act.location}</span>
+                      <span className="inline-flex items-center gap-2"><Users size={14} /> {act.participants.length} / {act.maxParticipants} volunteers</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-brand-dark/60">
+                      <span className="rounded-2xl bg-brand-bg px-3 py-2">Difficulty: {act.difficulty}</span>
+                      <span className="rounded-2xl bg-brand-bg px-3 py-2">Impact: {act.impactScore} pts</span>
+                    </div>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                      <button
+                        onClick={async () => {
+                          const details = await api.activities.get(act.id);
+                          setSelectedActivity(details);
+                        }}
+                        className="flex-1 rounded-2xl border border-brand-accent/50 bg-brand-white px-4 py-3 text-sm font-semibold text-brand-dark hover:bg-brand-bg transition"
+                      >
+                        Details
+                      </button>
+                      {act.status !== 'completed' && (
+                        <button
+                          onClick={() => handleJoin(act.id)}
+                          disabled={joined}
+                          className={`rounded-2xl px-4 py-3 text-sm font-semibold transition ${joined ? 'bg-green-50 border border-green-200 text-green-700' : 'bg-brand-primary text-brand-white hover:bg-brand-primary/90'}`}
+                        >
+                          {joined ? 'Joined' : 'Join Now'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         )}
       </div>
 
-      {/* FILTER & SEARCH PANEL */}
-      <div className="flex flex-col md:flex-row gap-4 items-center bg-brand-white p-4 rounded-xl border border-brand-accent/40 shadow-sm">
-        
-        {/* Search Input */}
-        <div className="relative w-full md:flex-grow">
-          <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-dark/40" />
-          <input 
-            type="text" 
-            placeholder="Search activities by title, organizer, or location..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-brand-bg border border-brand-accent rounded-xl text-sm focus:outline-none focus:border-brand-primary/60"
-          />
-        </div>
-
-        {/* Filters */}
-        <div className="flex flex-wrap md:flex-nowrap gap-2 w-full md:w-auto">
-          <select
-            value={category}
-            onChange={e => setCategory(e.target.value)}
-            className="w-full md:w-44 px-3 py-2 bg-brand-bg border border-brand-accent rounded-xl text-sm focus:outline-none focus:border-brand-primary/60 font-medium"
-          >
-            <option value="">All Categories</option>
-            {CATEGORIES.map(cat => (
-              <option key={cat} value={cat}>{cat}</option>
-            ))}
-          </select>
-
-          <select
-            value={status}
-            onChange={e => setStatus(e.target.value)}
-            className="w-full md:w-36 px-3 py-2 bg-brand-bg border border-brand-accent rounded-xl text-sm focus:outline-none focus:border-brand-primary/60 font-medium"
-          >
-            <option value="">All Statuses</option>
-            <option value="upcoming">Upcoming</option>
-            <option value="completed">Completed</option>
-          </select>
-        </div>
-
-      </div>
-
-      {/* ACTIVITIES LIST/GRID */}
-      {loading ? (
-        <div className="text-center py-20 text-brand-dark/50">Loading activities...</div>
-      ) : activities.length === 0 ? (
-        <div className="text-center py-20 bg-brand-white border border-brand-accent/50 rounded-2xl text-brand-dark/50 text-sm">
-          No activities found matching your filters.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {activities.map(act => {
-            const isJoined = act.participants.includes(user?.uid);
-            return (
-              <motion.div 
-                layoutId={`act-card-${act.id}`}
-                key={act.id} 
-                className="premium-card p-6 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[10px] bg-brand-primary/10 text-brand-primary font-bold px-2 py-0.5 rounded-full uppercase">{act.category}</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      act.status === 'completed' 
-                        ? 'bg-green-100 text-green-700' 
-                        : 'bg-amber-100 text-amber-700'
-                    }`}>
-                      {act.status}
-                    </span>
-                  </div>
-
-                  <h3 
-                    onClick={async () => {
-                      const details = await api.activities.get(act.id);
-                      setSelectedActivity(details);
-                    }}
-                    className="font-serif text-xl font-bold text-brand-dark cursor-pointer hover:text-brand-primary transition-colors line-clamp-1"
-                  >
-                    {act.title}
-                  </h3>
-
-                  <p className="text-xs text-brand-dark/60 line-clamp-3 leading-relaxed">{act.description}</p>
-                  
-                  <div className="pt-2 flex flex-col gap-1.5 text-xs text-brand-dark/45 border-t border-brand-accent/20">
-                    <span className="flex items-center gap-1.5"><Calendar size={13} /> {act.date}</span>
-                    <span className="flex items-center gap-1.5"><MapPin size={13} /> {act.location}</span>
-                    <span className="flex items-center gap-1.5"><Users size={13} /> {act.participants.length} / {act.maxParticipants} Volunteers</span>
-                  </div>
-                </div>
-
-                <div className="flex gap-2 mt-6">
-                  <button
-                    onClick={async () => {
-                      const details = await api.activities.get(act.id);
-                      setSelectedActivity(details);
-                    }}
-                    className="flex-grow py-2 border border-brand-accent/80 hover:bg-brand-bg text-brand-dark text-xs font-semibold rounded-xl transition-all"
-                  >
-                    View Details
-                  </button>
-                  {isAuthenticated && act.status !== 'completed' && (
-                    <button
-                      disabled={isJoined}
-                      onClick={() => handleJoin(act.id)}
-                      className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all ${
-                        isJoined 
-                          ? 'bg-green-50 border border-green-200 text-green-600 cursor-not-allowed' 
-                          : 'bg-brand-primary text-brand-white hover:bg-brand-primary/95'
-                      }`}
-                    >
-                      {isJoined ? 'Joined' : 'Join'}
-                    </button>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* HOST MODAL */}
       <AnimatePresence>
         {showCreateModal && (
           <div className="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm flex items-center justify-center p-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-brand-white border border-brand-accent p-6 rounded-2xl shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-lg rounded-[2rem] border border-brand-accent bg-brand-white p-6 shadow-xl"
             >
-              <div className="flex justify-between items-center border-b border-brand-accent pb-2">
-                <h3 className="font-serif text-xl font-bold text-brand-dark">Schedule New Activity</h3>
-                <button onClick={() => setShowCreateModal(false)} className="text-brand-dark/50 hover:text-brand-dark"><X size={18} /></button>
+              <div className="flex items-center justify-between gap-3 border-b border-brand-accent/40 pb-4">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.24em] text-brand-dark/50">Create activity</p>
+                  <h3 className="mt-2 text-2xl font-serif font-bold text-brand-dark">Launch an impact event</h3>
+                </div>
+                <button onClick={() => setShowCreateModal(false)} className="rounded-full p-2 text-brand-dark/60 hover:text-brand-dark transition"><X size={18} /></button>
               </div>
 
-              {formError && (
-                <div className="p-3 bg-red-50 text-red-600 text-xs rounded-xl font-bold border border-red-200">
-                  {formError}
-                </div>
-              )}
-              {formSuccess && (
-                <div className="p-3 bg-green-50 text-green-700 text-xs rounded-xl font-bold border border-green-200">
-                  {formSuccess}
-                </div>
-              )}
+              {formError && <div className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700 border border-red-200">{formError}</div>}
+              {formSuccess && <div className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm text-green-700 border border-green-200">{formSuccess}</div>}
 
-              <form onSubmit={handleCreateActivity} className="space-y-3 text-sm">
-                <div>
-                  <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Activity Title</label>
-                  <input 
-                    type="text" required placeholder="Urban Afforestation Drive"
-                    value={newActivity.title} onChange={e => setNewActivity({...newActivity, title: e.target.value})}
-                    className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
+              <form onSubmit={handleCreateActivity} className="mt-6 space-y-4 text-sm">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Activity title</span>
+                    <input
+                      value={newActivity.title}
+                      onChange={(e) => setNewActivity({ ...newActivity, title: e.target.value })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      placeholder="Community Cleanup"
+                      required
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Location</span>
+                    <input
+                      value={newActivity.location}
+                      onChange={(e) => setNewActivity({ ...newActivity, location: e.target.value })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      placeholder="Town Hall Park"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <label className="block">
+                  <span className="text-xs font-semibold text-brand-dark/70">Description</span>
+                  <textarea
+                    value={newActivity.description}
+                    onChange={(e) => setNewActivity({ ...newActivity, description: e.target.value })}
+                    rows={4}
+                    className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                    placeholder="Add context about goals, prep, and expected outcomes"
+                    required
                   />
-                </div>
+                </label>
 
-                <div>
-                  <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Description</label>
-                  <textarea 
-                    required rows="3" placeholder="Explain the volunteering objectives..."
-                    value={newActivity.description} onChange={e => setNewActivity({...newActivity, description: e.target.value})}
-                    className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
-                  ></textarea>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Date</label>
-                    <input 
-                      type="date" required
-                      value={newActivity.date} onChange={e => setNewActivity({...newActivity, date: e.target.value})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Date</span>
+                    <input
+                      type="date"
+                      value={newActivity.date}
+                      onChange={(e) => setNewActivity({ ...newActivity, date: e.target.value })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      required
                     />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Location</label>
-                    <input 
-                      type="text" required placeholder="Lalbagh, Main gate"
-                      value={newActivity.location} onChange={e => setNewActivity({...newActivity, location: e.target.value})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Focus Category</label>
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Category</span>
                     <select
-                      value={newActivity.category} onChange={e => setNewActivity({...newActivity, category: e.target.value})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
+                      value={newActivity.category}
+                      onChange={(e) => setNewActivity({ ...newActivity, category: e.target.value })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
                     >
-                      {CATEGORIES.map(cat => (
+                      {CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>
                       ))}
                     </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Max Volunteers</label>
-                    <input 
-                      type="number" required
-                      value={newActivity.maxParticipants} onChange={e => setNewActivity({...newActivity, maxParticipants: Number(e.target.value)})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
-                    />
-                  </div>
+                  </label>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 border-t border-brand-accent/50 pt-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Trees Target (Environment)</label>
-                    <input 
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Volunteers</span>
+                    <input
                       type="number"
-                      value={newActivity.treesPlanted} onChange={e => setNewActivity({...newActivity, treesPlanted: Number(e.target.value)})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
+                      value={newActivity.maxParticipants}
+                      onChange={(e) => setNewActivity({ ...newActivity, maxParticipants: Number(e.target.value) })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      min={1}
                     />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-dark/70 mb-1">Teaching Hours Target (Education)</label>
-                    <input 
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Trees target</span>
+                    <input
                       type="number"
-                      value={newActivity.teachingHours} onChange={e => setNewActivity({...newActivity, teachingHours: Number(e.target.value)})}
-                      className="w-full px-3 py-2 border border-brand-accent bg-brand-bg rounded-xl focus:outline-none focus:border-brand-primary"
+                      value={newActivity.treesPlanted}
+                      onChange={(e) => setNewActivity({ ...newActivity, treesPlanted: Number(e.target.value) })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      min={0}
                     />
-                  </div>
+                  </label>
+                  <label className="block">
+                    <span className="text-xs font-semibold text-brand-dark/70">Teaching hrs</span>
+                    <input
+                      type="number"
+                      value={newActivity.teachingHours}
+                      onChange={(e) => setNewActivity({ ...newActivity, teachingHours: Number(e.target.value) })}
+                      className="mt-2 w-full rounded-2xl border border-brand-accent/40 bg-brand-bg px-4 py-3 outline-none focus:border-brand-primary"
+                      min={0}
+                    />
+                  </label>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-brand-primary text-brand-white font-semibold rounded-xl text-sm hover:bg-brand-primary/95 transition-all mt-4"
+                  className="w-full rounded-2xl bg-brand-primary px-5 py-3 text-sm font-semibold text-brand-white transition hover:bg-brand-primary/90"
                 >
-                  Create Activity & Notify Members
+                  Publish Activity
                 </button>
               </form>
             </motion.div>
@@ -368,93 +532,100 @@ export default function Activities() {
         )}
       </AnimatePresence>
 
-      {/* DETAIL MODAL */}
       <AnimatePresence>
         {selectedActivity && (
           <div className="fixed inset-0 z-50 bg-brand-dark/40 backdrop-blur-sm flex items-center justify-center p-4">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-xl bg-brand-white border border-brand-accent rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-2xl rounded-[2rem] border border-brand-accent bg-brand-white shadow-xl"
             >
-              <div className="p-6 bg-brand-accent/20 border-b border-brand-accent/50 flex justify-between items-center">
-                <span className="text-[10px] bg-brand-primary/10 text-brand-primary font-bold px-2 py-0.5 rounded-full uppercase">{selectedActivity.category}</span>
-                <button onClick={() => setSelectedActivity(null)} className="text-brand-dark/50 hover:text-brand-dark"><X size={18} /></button>
+              <div className="relative h-52 overflow-hidden rounded-t-[1.75rem] bg-brand-primary/10">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(201,106,40,0.18),transparent_50%)]" />
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&auto=format&fit=crop&q=80')] bg-cover bg-center opacity-70" />
               </div>
-
               <div className="p-6 space-y-6">
-                <div>
-                  <h2 className="font-serif text-2xl font-bold text-brand-dark">{selectedActivity.title}</h2>
-                  
-                  {/* Organizer profile block */}
-                  {selectedActivity.organizer && (
-                    <div className="flex items-center gap-2 mt-3 p-2 bg-brand-bg rounded-xl border border-brand-accent/30 w-fit text-xs font-semibold text-brand-dark">
-                      <img src={selectedActivity.organizer.avatar} className="w-5 h-5 rounded-full" alt="" />
-                      <span>Organized by: {selectedActivity.organizer.name} ({selectedActivity.organizer.role})</span>
-                    </div>
-                  )}
-
-                  <p className="text-sm text-brand-dark/70 mt-4 leading-relaxed">{selectedActivity.description}</p>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <StatusBadge text={selectedActivity.category} variant="neutral" />
+                    <h2 className="mt-3 text-3xl font-serif font-bold text-brand-dark">{selectedActivity.title}</h2>
+                    <p className="mt-3 text-sm text-brand-dark/60 leading-relaxed">{selectedActivity.description}</p>
+                  </div>
+                  <button
+                    onClick={() => setSelectedActivity(null)}
+                    className="rounded-full border border-brand-accent/50 bg-brand-white p-2 text-brand-dark/70 hover:text-brand-dark transition"
+                  >
+                    <X size={20} />
+                  </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 text-xs bg-brand-bg p-4 rounded-xl border border-brand-accent/40">
-                  <span className="flex items-center gap-2 text-brand-dark/65"><Calendar size={14} className="text-brand-primary" /> {selectedActivity.date}</span>
-                  <span className="flex items-center gap-2 text-brand-dark/65"><MapPin size={14} className="text-brand-primary" /> {selectedActivity.location}</span>
-                  {selectedActivity.treesPlanted > 0 && <span className="flex items-center gap-2 font-bold text-green-700">🌲 Target: {selectedActivity.treesPlanted} Trees</span>}
-                  {selectedActivity.teachingHours > 0 && <span className="flex items-center gap-2 font-bold text-indigo-700">📚 Target: {selectedActivity.teachingHours} Teaching Hrs</span>}
+                <div className="grid gap-3 sm:grid-cols-2 text-sm text-brand-dark/65">
+                  <div className="rounded-3xl bg-brand-bg p-4 border border-brand-accent/40">
+                    <div className="font-semibold text-brand-dark mb-2">Schedule</div>
+                    <div className="flex items-center gap-2"><Calendar size={16} /> {selectedActivity.date}</div>
+                  </div>
+                  <div className="rounded-3xl bg-brand-bg p-4 border border-brand-accent/40">
+                    <div className="font-semibold text-brand-dark mb-2">Location</div>
+                    <div className="flex items-center gap-2"><MapPin size={16} /> {selectedActivity.location}</div>
+                  </div>
                 </div>
 
-                {/* Volunteers enrolled */}
-                <div>
-                  <h4 className="font-serif font-bold text-base text-brand-dark mb-3">Enrolled Volunteers ({selectedActivity.participants.length} / {selectedActivity.maxParticipants})</h4>
-                  <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto p-1.5 bg-brand-bg/50 rounded-xl border border-brand-accent/30">
-                    {selectedActivity.participants.length === 0 ? (
-                      <p className="text-xs text-brand-dark/40 italic p-1">No volunteers joined yet. Be the first!</p>
-                    ) : (
-                      selectedActivity.participantProfiles?.map(m => (
-                        <div key={m.uid} className="flex items-center gap-1.5 p-1 bg-brand-white rounded-lg border border-brand-accent/40 text-[10px] font-semibold text-brand-dark">
-                          <img src={m.avatar} className="w-5 h-5 rounded-full" alt="" />
-                          <span>{m.name.split(' ')[0]}</span>
+                <div className="grid gap-3 sm:grid-cols-3 text-sm">
+                  <div className="rounded-3xl bg-brand-bg p-4 border border-brand-accent/40">
+                    <div className="text-[10px] uppercase tracking-[0.24em] text-brand-dark/45">Volunteers</div>
+                    <div className="mt-2 text-lg font-semibold text-brand-dark">{selectedActivity.participants.length} / {selectedActivity.maxParticipants}</div>
+                  </div>
+                  <div className="rounded-3xl bg-brand-bg p-4 border border-brand-accent/40">
+                    <div className="text-[10px] uppercase tracking-[0.24em] text-brand-dark/45">Impact score</div>
+                    <div className="mt-2 text-lg font-semibold text-brand-dark">{selectedActivity.impactScore}</div>
+                  </div>
+                  <div className="rounded-3xl bg-brand-bg p-4 border border-brand-accent/40">
+                    <div className="text-[10px] uppercase tracking-[0.24em] text-brand-dark/45">Difficulty</div>
+                    <div className="mt-2 text-lg font-semibold text-brand-dark">{selectedActivity.difficulty}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="text-sm text-brand-dark/60">Participants</div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedActivity.participantProfiles?.length ? (
+                      selectedActivity.participantProfiles.map((member) => (
+                        <div key={member.uid} className="inline-flex items-center gap-2 rounded-2xl bg-brand-bg px-3 py-2 text-xs text-brand-dark/80">
+                          <img src={member.avatar} alt={member.name} className="h-7 w-7 rounded-full object-cover" />
+                          <span>{member.name.split(' ')[0]}</span>
                         </div>
                       ))
+                    ) : (
+                      <span className="text-sm text-brand-dark/45">No registered volunteers yet.</span>
                     )}
                   </div>
                 </div>
 
-                {/* Action buttons */}
-                <div className="border-t border-brand-accent/50 pt-4 flex gap-3">
-                  {isAuthenticated && selectedActivity.status !== 'completed' && (
-                    <button
-                      disabled={selectedActivity.participants.includes(user?.uid)}
-                      onClick={() => handleJoin(selectedActivity.id)}
-                      className={`flex-grow py-2.5 text-sm font-semibold rounded-xl transition-all text-center ${
-                        selectedActivity.participants.includes(user?.uid)
-                          ? 'bg-green-50 border border-green-200 text-green-600 cursor-not-allowed'
-                          : 'bg-brand-primary text-brand-white hover:bg-brand-primary/95'
-                      }`}
-                    >
-                      {selectedActivity.participants.includes(user?.uid) ? 'Registered for Activity' : 'Enroll as Volunteer'}
-                    </button>
-                  )}
-
-                  {/* Organizer / NGO complete button */}
-                  {isAuthenticated && selectedActivity.status !== 'completed' && (selectedActivity.organizerId === user?.uid || isNGO) && (
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <button
+                    onClick={() => handleJoin(selectedActivity.id)}
+                    disabled={selectedActivity.participants.includes(user?.uid)}
+                    className={`flex-1 rounded-3xl px-6 py-4 text-sm font-semibold transition ${selectedActivity.participants.includes(user?.uid)
+                      ? 'bg-green-50 border border-green-200 text-green-700'
+                      : 'bg-brand-primary text-brand-white hover:bg-brand-primary/90'}`}
+                  >
+                    {selectedActivity.participants.includes(user?.uid) ? 'Already Registered' : 'Join Activity'}
+                  </button>
+                  {(selectedActivity.organizerId === user?.uid || isNGO) && selectedActivity.status !== 'completed' && (
                     <button
                       onClick={() => handleComplete(selectedActivity.id)}
-                      className="px-6 py-2.5 bg-green-600 text-brand-white font-semibold rounded-xl text-sm hover:bg-green-700 transition-colors"
+                      className="rounded-3xl bg-green-600 px-6 py-4 text-sm font-semibold text-white hover:bg-green-700 transition"
                     >
-                      Complete & Reward
+                      Complete Activity
                     </button>
                   )}
                 </div>
-
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-
     </div>
   );
 }

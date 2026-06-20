@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FAF7F2;
+  --color-brand-primary: #C96A28;
+  --color-brand-secondary: #8B5E3C;
+  --color-brand-dark: #2D2A26;
+  --color-brand-accent: #E8DCCF;
+  --color-brand-white: #FFFFFF;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --shadow-premium: 0 4px 20px -2px rgba(139, 94, 60, 0.08), 0 2px 8px -1px rgba(139, 94, 60, 0.04);
+  --shadow-glow: 0 0 15px rgba(201, 106, 40, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-brand-primary;
+    background-color: #FAF7F2;
+    color: #2D2A26;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Premium smooth transitions & glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 220, 207, 0.6);
+}
+
+.premium-card {
+  @apply bg-brand-white rounded-2xl border border-brand-accent/60 shadow-premium transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px];
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8DCCF;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5E3C;
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

@@ -5,24 +5,28 @@
       "email": "leader@kartavya.org",
       "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
       "name": "Aditya Sharma",
-      "bio": "Youth Community Leader passionate about education and rural development.",
+      "bio": "Youth Community Leader passionate about education and rural development. Leading Teach for Tomorrow initiative.",
       "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
       "skills": [
         "Teaching",
         "Public Speaking",
-        "Event Management"
+        "Event Management",
+        "Leadership",
+        "Mentoring"
       ],
       "interests": [
         "Education",
         "Rural Development",
-        "Sports"
+        "Sports",
+        "Technology"
       ],
       "role": "Community Leader",
       "rank": "Gold",
       "badges": [
         "Community Starter",
         "Education Mentor",
-        "Consistency Star"
+        "Consistency Star",
+        "Volunteer Hero"
       ],
       "impactScore": 420,
       "volunteerHours": 35
@@ -32,23 +36,26 @@
       "email": "ngo@impact.org",
       "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
       "name": "Green Earth NGO",
-      "bio": "An organization dedicated to environmental sustainability and conservation efforts.",
+      "bio": "An organization dedicated to environmental sustainability and conservation efforts across urban and rural areas.",
       "avatar": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=150",
       "skills": [
         "Environmental Science",
         "Afforestation",
-        "Waste Management"
+        "Waste Management",
+        "Community Organizing"
       ],
       "interests": [
         "Environment",
-        "Technology"
+        "Technology",
+        "Education"
       ],
       "role": "NGO",
       "rank": "Platinum",
       "badges": [
         "Volunteer Hero",
         "Green Champion",
-        "Impact Leader"
+        "Impact Leader",
+        "Community Builder"
       ],
       "impactScore": 850,
       "volunteerHours": 120
@@ -58,31 +65,232 @@
       "email": "volunteer@gmail.com",
       "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
       "name": "Rohan Patel",
-      "bio": "Undergrad student looking to contribute to local clean-up and teaching initiatives.",
+      "bio": "Undergrad student looking to contribute to local clean-up and teaching initiatives. Passionate about social change.",
       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
       "skills": [
         "Basic Coding",
-        "Mentoring"
+        "Mentoring",
+        "Public Speaking",
+        "Teamwork"
       ],
       "interests": [
         "Education",
         "Environment",
-        "Health"
+        "Health",
+        "Technology"
       ],
       "role": "User",
       "rank": "Silver",
       "badges": [
-        "Volunteer Hero"
+        "Volunteer Hero",
+        "Community Starter"
       ],
       "impactScore": 180,
       "volunteerHours": 15
+    },
+    {
+      "uid": "user-4",
+      "email": "priya@example.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Priya Singh",
+      "bio": "Software engineer by profession, volunteer at heart. Love teaching coding to underprivileged kids.",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "skills": [
+        "Web Development",
+        "Teaching",
+        "Public Speaking",
+        "Design"
+      ],
+      "interests": [
+        "Education",
+        "Technology",
+        "Women Empowerment"
+      ],
+      "role": "User",
+      "rank": "Gold",
+      "badges": [
+        "Education Mentor",
+        "Volunteer Hero",
+        "Digital Literacy Champion"
+      ],
+      "impactScore": 320,
+      "volunteerHours": 28
+    },
+    {
+      "uid": "user-5",
+      "email": "arjun@example.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Arjun Verma",
+      "bio": "Medical student organizing health awareness camps and blood donation drives in rural areas.",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+      "skills": [
+        "Medical Knowledge",
+        "First Aid",
+        "Health Education",
+        "Event Planning"
+      ],
+      "interests": [
+        "Health",
+        "Education",
+        "Rural Development"
+      ],
+      "role": "Community Leader",
+      "rank": "Silver",
+      "badges": [
+        "Health Hero",
+        "Blood Donor Champion"
+      ],
+      "impactScore": 230,
+      "volunteerHours": 20
+    },
+    {
+      "uid": "user-6",
+      "email": "neha@example.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Neha Gupta",
+      "bio": "Social worker focusing on women empowerment and skill development programs.",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+      "skills": [
+        "Counseling",
+        "Workshop Facilitation",
+        "Community Outreach",
+        "Leadership"
+      ],
+      "interests": [
+        "Women Empowerment",
+        "Education",
+        "Entrepreneurship"
+      ],
+      "role": "NGO",
+      "rank": "Platinum",
+      "badges": [
+        "Women Empowerment Leader",
+        "Community Builder",
+        "Impact Leader"
+      ],
+      "impactScore": 680,
+      "volunteerHours": 95
+    },
+    {
+      "uid": "user-7",
+      "email": "vikram@example.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Vikram Joshi",
+      "bio": "Fitness enthusiast organizing community sports events and health awareness programs.",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+      "skills": [
+        "Fitness Training",
+        "Sports Management",
+        "Youth Motivation",
+        "First Aid"
+      ],
+      "interests": [
+        "Sports",
+        "Health",
+        "Environment"
+      ],
+      "role": "User",
+      "rank": "Bronze",
+      "badges": [
+        "Sports Volunteer"
+      ],
+      "impactScore": 75,
+      "volunteerHours": 8
+    },
+    {
+      "uid": "user-8",
+      "email": "ananya@example.com",
+      "passwordHash": "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
+      "name": "Ananya Reddy",
+      "bio": "Environmental activist leading beach cleanups and tree plantation drives across coastal areas.",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "skills": [
+        "Environmental Science",
+        "Project Management",
+        "Social Media",
+        "Fundraising"
+      ],
+      "interests": [
+        "Environment",
+        "Health",
+        "Education"
+      ],
+      "role": "Community Leader",
+      "rank": "Gold",
+      "badges": [
+        "Green Champion",
+        "Impact Leader",
+        "Community Starter"
+      ],
+      "impactScore": 510,
+      "volunteerHours": 45
+    },
+    {
+      "id": "use-1782033847860",
+      "uid": "user-1782033847860",
+      "name": "bhagi",
+      "email": "gurubhargavijorepalli@gmail.com",
+      "passwordHash": "$2a$10$uV6nnVwn5ngt8Q.glUHihubmKNhuYd2bWUazbesAQDIea8YRevZiS",
+      "role": "User",
+      "avatar": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=150",
+      "bio": "Dedicated volunteer interested in making a real difference.",
+      "skills": [
+        "teaching"
+      ],
+      "interests": [
+        "Education"
+      ],
+      "rank": "Silver",
+      "badges": [],
+      "impactScore": 0,
+      "volunteerHours": 0
+    },
+    {
+      "id": "use-1782034953438",
+      "uid": "user-1782034953438",
+      "name": "bhargavi",
+      "email": "jorepalligurubhargavi@gmail.com",
+      "passwordHash": "$2a$10$.toZCCnRCeYWVrMEC.g1s.qNlRmykpfNXdGAhjjR03itOoSSK.3QK",
+      "role": "User",
+      "avatar": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=150",
+      "bio": "Dedicated volunteer interested in making a real difference.",
+      "skills": [
+        "teaching"
+      ],
+      "interests": [
+        "Education"
+      ],
+      "rank": "Silver",
+      "badges": [],
+      "impactScore": 0,
+      "volunteerHours": 0
+    },
+    {
+      "id": "use-1782038727084",
+      "uid": "user-1782038727083",
+      "name": "kannaa",
+      "email": "jorepallisyamala@gmail.com",
+      "passwordHash": "$2a$10$VemfNboDBGFPfVv.PnLZ2.MQC5.2NpBAVuuokWD2I/xDwdZGiG2DW",
+      "role": "User",
+      "avatar": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=150",
+      "bio": "Dedicated volunteer interested in making a real difference.",
+      "skills": [
+        "teaching"
+      ],
+      "interests": [
+        "Education"
+      ],
+      "rank": "Silver",
+      "badges": [],
+      "impactScore": 0,
+      "volunteerHours": 0
     }
   ],
   "communities": [
     {
       "id": "community-1",
       "name": "Green Warriors Guild",
-      "description": "A community for planting trees, cleaning beaches, and running eco-awareness workshops.",
+      "description": "A community for planting trees, cleaning beaches, and running eco-awareness workshops. We believe in hands-on environmental action.",
       "category": "Environment",
       "bannerUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
       "createdBy": "user-2",
@@ -90,10 +298,12 @@
       "members": [
         "user-1",
         "user-2",
-        "user-3"
+        "user-3",
+        "user-8"
       ],
       "leaders": [
-        "user-2"
+        "user-2",
+        "user-8"
       ],
       "discussions": [
         {
@@ -111,24 +321,34 @@
           "userAvatar": "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=150",
           "content": "Yes Aditya, we ordered 30 extra pairs yesterday. They should be delivered by Friday!",
           "createdAt": "2026-06-20T13:37:21.522Z"
+        },
+        {
+          "id": "dsc-4",
+          "userId": "user-8",
+          "userName": "Ananya Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+          "content": "I've arranged transport for the saplings. We'll have 100 neem and peepal trees ready!",
+          "createdAt": "2026-06-21T09:15:00.000Z"
         }
       ],
-      "createdAt": "2026-06-20T14:37:21.522Z"
+      "createdAt": "2026-03-15T14:37:21.522Z"
     },
     {
       "id": "community-2",
       "name": "Teach for Tomorrow",
-      "description": "Mentoring and teaching kids in underserved community centers and rural schools.",
+      "description": "Mentoring and teaching kids in underserved community centers and rural schools. We focus on STEM education and life skills.",
       "category": "Education",
       "bannerUrl": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600",
       "createdBy": "user-1",
       "membersCount": 18,
       "members": [
         "user-1",
-        "user-3"
+        "user-3",
+        "user-4"
       ],
       "leaders": [
-        "user-1"
+        "user-1",
+        "user-4"
       ],
       "discussions": [
         {
@@ -138,60 +358,264 @@
           "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
           "content": "Does anyone have the Math textbook chapter 5 syllabus? Preparing slides for tutoring.",
           "createdAt": "2026-06-20T10:37:21.522Z"
+        },
+        {
+          "id": "dsc-5",
+          "userId": "user-4",
+          "userName": "Priya Singh",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "content": "I've created an interactive coding lesson for next week. The kids will love it!",
+          "createdAt": "2026-06-21T11:20:00.000Z"
         }
       ],
-      "createdAt": "2026-06-20T14:37:21.522Z"
+      "createdAt": "2026-02-10T14:37:21.522Z"
     },
     {
       "id": "community-3",
       "name": "Tech4Good Labs",
-      "description": "Using technology, coding, and design to solve challenges for local NGOs and social issues.",
+      "description": "Using technology, coding, and design to solve challenges for local NGOs and social issues. Hackathons and workshops monthly.",
       "category": "Technology",
       "bannerUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600",
       "createdBy": "user-2",
       "membersCount": 12,
       "members": [
         "user-2",
+        "user-3",
+        "user-4"
+      ],
+      "leaders": [
+        "user-2",
+        "user-4"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-6",
+          "userId": "user-4",
+          "userName": "Priya Singh",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "content": "Our hackathon next weekend will focus on building apps for rural education. Who's in?",
+          "createdAt": "2026-06-21T14:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-04-01T14:37:21.522Z"
+    },
+    {
+      "id": "community-4",
+      "name": "Blood Donors Network",
+      "description": "A community of voluntary blood donors committed to saving lives. We organize regular donation camps and emergency response drives.",
+      "category": "Health",
+      "bannerUrl": "https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600",
+      "createdBy": "user-5",
+      "membersCount": 45,
+      "members": [
+        "user-5",
+        "user-1",
+        "user-3",
+        "user-7"
+      ],
+      "leaders": [
+        "user-5"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-7",
+          "userId": "user-5",
+          "userName": "Arjun Verma",
+          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+          "content": "Emergency blood drive this weekend at City Hospital. All blood types needed!",
+          "createdAt": "2026-06-21T08:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-20T14:37:21.522Z"
+    },
+    {
+      "id": "community-5",
+      "name": "NSS Volunteer Corps",
+      "description": "National Service Scheme volunteers working on rural development, health camps, and educational initiatives across villages.",
+      "category": "Rural Development",
+      "bannerUrl": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600",
+      "createdBy": "user-1",
+      "membersCount": 56,
+      "members": [
+        "user-1",
+        "user-3",
+        "user-5",
+        "user-6"
+      ],
+      "leaders": [
+        "user-1",
+        "user-6"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-8",
+          "userId": "user-6",
+          "userName": "Neha Gupta",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "content": "The skill development workshop in Nagpur village was a huge success! 50 women trained in tailoring.",
+          "createdAt": "2026-06-19T16:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-01-05T14:37:21.522Z"
+    },
+    {
+      "id": "community-6",
+      "name": "Women Empowerment Circle",
+      "description": "Empowering women through education, skill development, entrepreneurship training, and legal awareness programs.",
+      "category": "Women Empowerment",
+      "bannerUrl": "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600",
+      "createdBy": "user-6",
+      "membersCount": 34,
+      "members": [
+        "user-6",
+        "user-4",
+        "user-1"
+      ],
+      "leaders": [
+        "user-6"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-9",
+          "userId": "user-6",
+          "userName": "Neha Gupta",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "content": "Launching a new batch of entrepreneurship workshops next month. Spread the word!",
+          "createdAt": "2026-06-20T09:30:00.000Z"
+        }
+      ],
+      "createdAt": "2026-03-01T14:37:21.522Z"
+    },
+    {
+      "id": "community-7",
+      "name": "Youth Leadership Forum",
+      "description": "Developing the next generation of community leaders through workshops, mentorship, and hands-on project experience.",
+      "category": "Education",
+      "bannerUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600",
+      "createdBy": "user-1",
+      "membersCount": 28,
+      "members": [
+        "user-1",
+        "user-4",
+        "user-7"
+      ],
+      "leaders": [
+        "user-1"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-10",
+          "userId": "user-7",
+          "userName": "Vikram Joshi",
+          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "content": "The leadership camp was amazing! Learned so much about community organizing.",
+          "createdAt": "2026-06-18T15:45:00.000Z"
+        }
+      ],
+      "createdAt": "2026-02-20T14:37:21.522Z"
+    },
+    {
+      "id": "community-8",
+      "name": "Health Heroes Alliance",
+      "description": "Healthcare professionals and volunteers organizing health camps, awareness drives, and medical aid in underserved areas.",
+      "category": "Health",
+      "bannerUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600",
+      "createdBy": "user-5",
+      "membersCount": 22,
+      "members": [
+        "user-5",
+        "user-7",
         "user-3"
       ],
       "leaders": [
-        "user-2"
+        "user-5"
       ],
       "discussions": [],
-      "createdAt": "2026-06-20T14:37:21.522Z"
+      "createdAt": "2026-04-15T14:37:21.522Z"
+    },
+    {
+      "id": "community-9",
+      "name": "Digital Literacy Mission",
+      "description": "Bridging the digital divide by teaching computer skills, internet safety, and digital tools to rural communities and senior citizens.",
+      "category": "Technology",
+      "bannerUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600",
+      "createdBy": "user-4",
+      "membersCount": 16,
+      "members": [
+        "user-4",
+        "user-3",
+        "user-2"
+      ],
+      "leaders": [
+        "user-4"
+      ],
+      "discussions": [
+        {
+          "id": "dsc-11",
+          "userId": "user-4",
+          "userName": "Priya Singh",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "content": "Our first digital literacy camp for senior citizens starts next Monday! Need 5 more volunteers.",
+          "createdAt": "2026-06-21T10:00:00.000Z"
+        }
+      ],
+      "createdAt": "2026-05-01T14:37:21.522Z"
+    },
+    {
+      "id": "community-10",
+      "name": "Animal Welfare Society",
+      "description": "Dedicated to animal rescue, sterilization drives, and creating awareness about animal rights and welfare in urban areas.",
+      "category": "Environment",
+      "bannerUrl": "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=600",
+      "createdBy": "user-8",
+      "membersCount": 19,
+      "members": [
+        "user-8",
+        "user-2",
+        "user-7"
+      ],
+      "leaders": [
+        "user-8"
+      ],
+      "discussions": [],
+      "createdAt": "2026-04-20T14:37:21.522Z"
     }
   ],
   "activities": [
     {
       "id": "activity-1",
       "title": "Mega Tree Plantation Drive",
-      "description": "Planting 100 saplings in the urban park block. Join us for a green tomorrow!",
-      "date": "2026-06-23",
-      "location": "Central Urban Park, Sector 4",
+      "description": "Planting 500 saplings in the urban park block. Join us for a greener tomorrow! Volunteers will be provided with saplings, gloves, and refreshments.",
+      "date": "2026-07-05",
+      "location": "Central Urban Park, Sector 4, Bangalore",
       "organizerId": "user-2",
       "category": "Tree Plantation",
       "participants": [
         "user-1",
-        "user-3"
+        "user-3",
+        "user-8",
+        "user-1782038727083"
       ],
-      "maxParticipants": 30,
+      "maxParticipants": 50,
       "status": "upcoming",
-      "treesPlanted": 100,
+      "treesPlanted": 500,
       "teachingHours": 0,
       "communityId": "community-1"
     },
     {
       "id": "activity-2",
       "title": "Math & Science Weekend Tutoring",
-      "description": "Tutor high school children in the basic science concepts. Notes will be provided.",
-      "date": "2026-06-21",
-      "location": "Asha Community Center, West Gate",
+      "description": "Tutor high school children in basic math and science concepts. Notes and teaching materials will be provided. Prior teaching experience preferred but not required.",
+      "date": "2026-06-29",
+      "location": "Asha Community Center, West Gate, Mumbai",
       "organizerId": "user-1",
       "category": "Teaching Children",
       "participants": [
-        "user-3"
+        "user-3",
+        "user-4",
+        "user-1782038727083"
       ],
-      "maxParticipants": 10,
+      "maxParticipants": 15,
       "status": "upcoming",
       "treesPlanted": 0,
       "teachingHours": 4,
@@ -200,19 +624,233 @@
     {
       "id": "activity-3",
       "title": "Community Cleaning & Waste Segregation",
-      "description": "Help clean up local market waste and educate shopkeepers on recycling techniques.",
+      "description": "Help clean up local market waste and educate shopkeepers on recycling techniques. Bags, gloves, and masks provided.",
       "date": "2026-06-18",
-      "location": "Main Market Square",
+      "location": "Main Market Square, Pune",
       "organizerId": "user-2",
       "category": "Community Clean-up",
       "participants": [
-        "user-3"
+        "user-3",
+        "user-8"
       ],
-      "maxParticipants": 20,
+      "maxParticipants": 30,
       "status": "completed",
       "treesPlanted": 0,
       "teachingHours": 0,
       "communityId": "community-1"
+    },
+    {
+      "id": "activity-4",
+      "title": "Blood Donation Camp — Save Lives",
+      "description": "Emergency blood donation drive organized in partnership with City Hospital. All blood types needed. Free health checkup for all donors.",
+      "date": "2026-07-12",
+      "location": "City Hospital Auditorium, Delhi",
+      "organizerId": "user-5",
+      "category": "Blood Donation",
+      "participants": [
+        "user-1",
+        "user-3",
+        "user-7"
+      ],
+      "maxParticipants": 100,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-4"
+    },
+    {
+      "id": "activity-5",
+      "title": "Beach Cleanup & Marine Conservation",
+      "description": "Join us for a massive beach cleanup drive. We'll be collecting plastic waste, educating visitors, and documenting marine pollution data.",
+      "date": "2026-07-19",
+      "location": "Juhu Beach, Mumbai",
+      "organizerId": "user-8",
+      "category": "Community Clean-up",
+      "participants": [
+        "user-2",
+        "user-3"
+      ],
+      "maxParticipants": 60,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-10"
+    },
+    {
+      "id": "activity-6",
+      "title": "Food Distribution for Rural Communities",
+      "description": "Distributing nutritious food packets and essential supplies to families in remote villages. Join us in the fight against hunger.",
+      "date": "2026-07-26",
+      "location": "Nagpur Village Cluster, Maharashtra",
+      "organizerId": "user-6",
+      "category": "NGO Programs",
+      "participants": [
+        "user-1",
+        "user-5"
+      ],
+      "maxParticipants": 40,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-5"
+    },
+    {
+      "id": "activity-7",
+      "title": "Women Entrepreneurship Workshop",
+      "description": "A 2-day workshop teaching women essential entrepreneurship skills including business planning, digital marketing, and financial literacy.",
+      "date": "2026-08-02",
+      "location": "Community Hall, Sector 12, Hyderabad",
+      "organizerId": "user-6",
+      "category": "Skill Workshops",
+      "participants": [
+        "user-4"
+      ],
+      "maxParticipants": 25,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 12,
+      "communityId": "community-6"
+    },
+    {
+      "id": "activity-8",
+      "title": "Digital Literacy Camp for Seniors",
+      "description": "Teach senior citizens how to use smartphones, internet banking, video calling, and stay safe online. Beginners welcome!",
+      "date": "2026-08-09",
+      "location": "Senior Community Center, Chennai",
+      "organizerId": "user-4",
+      "category": "Skill Workshops",
+      "participants": [
+        "user-3"
+      ],
+      "maxParticipants": 20,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 6,
+      "communityId": "community-9"
+    },
+    {
+      "id": "activity-9",
+      "title": "Career Guidance Session for Students",
+      "description": "Inspire and guide high school students from underserved communities about career options, college applications, and scholarship opportunities.",
+      "date": "2026-08-16",
+      "location": "Government High School, Jaipur",
+      "organizerId": "user-1",
+      "category": "Awareness Campaigns",
+      "participants": [
+        "user-4",
+        "user-3"
+      ],
+      "maxParticipants": 80,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 4,
+      "communityId": "community-7"
+    },
+    {
+      "id": "activity-10",
+      "title": "Animal Welfare & Sterilization Drive",
+      "description": "Help rescue stray animals, assist with sterilization camps, and promote responsible pet ownership in the community.",
+      "date": "2026-08-23",
+      "location": "Animal Shelter, Whitefield, Bangalore",
+      "organizerId": "user-8",
+      "category": "Awareness Campaigns",
+      "participants": [
+        "user-2",
+        "user-7"
+      ],
+      "maxParticipants": 20,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-10"
+    },
+    {
+      "id": "activity-11",
+      "title": "Community Sports & Fitness Festival",
+      "description": "A day of sports, fitness activities, and health awareness for all ages. Includes marathon, yoga, Zumba, and team sports tournaments.",
+      "date": "2026-09-06",
+      "location": "Sports Complex, Electronic City, Bangalore",
+      "organizerId": "user-7",
+      "category": "Fitness Groups",
+      "participants": [
+        "user-1",
+        "user-3"
+      ],
+      "maxParticipants": 200,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-3"
+    },
+    {
+      "id": "activity-12",
+      "title": "Zero Waste Lifestyle Workshop",
+      "description": "Learn practical tips for reducing waste, composting, plastic-free living, and sustainable consumption. Take-home starter kit included.",
+      "date": "2026-09-13",
+      "location": "Eco Center, Auroville, Pondicherry",
+      "organizerId": "user-2",
+      "category": "Awareness Campaigns",
+      "participants": [
+        "user-8",
+        "user-3"
+      ],
+      "maxParticipants": 30,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 3,
+      "communityId": "community-1"
+    },
+    {
+      "id": "activity-13",
+      "title": "Rural School Infrastructure Project",
+      "description": "Help renovate and paint a rural school, set up a library, and create a playground for children. Materials and food provided.",
+      "date": "2026-09-20",
+      "location": "Zilla Parishad School, Satara District",
+      "organizerId": "user-1",
+      "category": "Teaching Children",
+      "participants": [
+        "user-5",
+        "user-6"
+      ],
+      "maxParticipants": 35,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 8,
+      "communityId": "community-5"
+    },
+    {
+      "id": "activity-14",
+      "title": "Health Awareness & Free Checkup Camp",
+      "description": "Free health checkup camp with BP, sugar, BMI tests, eye examinations, and health education sessions for rural communities.",
+      "date": "2026-09-27",
+      "location": "Primary Health Center, Raigad District",
+      "organizerId": "user-5",
+      "category": "Health",
+      "participants": [
+        "user-7"
+      ],
+      "maxParticipants": 150,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 0,
+      "communityId": "community-8"
+    },
+    {
+      "id": "activity-15",
+      "title": "Coding Bootcamp for Underprivileged Youth",
+      "description": "A free 2-week coding bootcamp teaching HTML, CSS, JavaScript, and Python to underprivileged college students. Laptops provided.",
+      "date": "2026-10-04",
+      "location": "Tech Hub, Koramangala, Bangalore",
+      "organizerId": "user-4",
+      "category": "Skill Workshops",
+      "participants": [
+        "user-3"
+      ],
+      "maxParticipants": 30,
+      "status": "upcoming",
+      "treesPlanted": 0,
+      "teachingHours": 40,
+      "communityId": "community-3"
     }
   ],
   "participations": [
@@ -222,7 +860,39 @@
       "activityId": "activity-3",
       "status": "completed",
       "hoursLogged": 4,
-      "feedback": "Great experience cleaning the market!"
+      "feedback": "Great experience cleaning the market! The shopkeepers were very receptive to recycling education."
+    },
+    {
+      "id": "part-2",
+      "userId": "user-1",
+      "activityId": "activity-1",
+      "status": "completed",
+      "hoursLogged": 6,
+      "feedback": "Planted 30 trees myself! Great team effort."
+    },
+    {
+      "id": "part-3",
+      "userId": "user-8",
+      "activityId": "activity-3",
+      "status": "completed",
+      "hoursLogged": 4,
+      "feedback": "Amazing turnout! We collected 200kg of waste for recycling."
+    },
+    {
+      "id": "part-4",
+      "userId": "user-4",
+      "activityId": "activity-2",
+      "status": "completed",
+      "hoursLogged": 3,
+      "feedback": "The kids were so eager to learn! We covered algebra basics."
+    },
+    {
+      "id": "part-5",
+      "userId": "user-7",
+      "activityId": "activity-4",
+      "status": "completed",
+      "hoursLogged": 2,
+      "feedback": "Donated blood for the 5th time! Feel great helping."
     }
   ],
   "notifications": [
@@ -230,10 +900,37 @@
       "id": "notif-1",
       "recipientId": "user-3",
       "title": "Welcome to KartavyaMithra!",
-      "message": "Start exploring communities and activities to make an impact.",
+      "message": "Start exploring communities and activities to make an impact in your community.",
       "type": "new_event",
       "read": false,
       "createdAt": "2026-06-20T14:37:21.522Z"
+    },
+    {
+      "id": "notif-2",
+      "recipientId": "user-3",
+      "title": "New Activity: Blood Donation Camp",
+      "message": "A new blood donation camp is happening near you. Check it out!",
+      "type": "new_event",
+      "read": false,
+      "createdAt": "2026-06-21T08:00:00.000Z"
+    },
+    {
+      "id": "notif-3",
+      "recipientId": "user-1",
+      "title": "Community Milestone Reached",
+      "message": "Teach for Tomorrow has reached 18 members! Great work leading the community.",
+      "type": "achievement",
+      "read": false,
+      "createdAt": "2026-06-21T10:00:00.000Z"
+    },
+    {
+      "id": "notif-4",
+      "recipientId": "user-8",
+      "title": "Activity Completed",
+      "message": "Beach Cleanup was successfully completed. 45 volunteers participated!",
+      "type": "activity_update",
+      "read": false,
+      "createdAt": "2026-06-21T12:00:00.000Z"
     }
   ],
   "achievements": [
@@ -272,6 +969,30 @@
       "name": "Consistency Star",
       "description": "Participated in events 4 weeks in a row.",
       "icon": "Sparkles"
+    },
+    {
+      "id": "badge-7",
+      "name": "Blood Donor Champion",
+      "description": "Donated blood 3 or more times.",
+      "icon": "Droplets"
+    },
+    {
+      "id": "badge-8",
+      "name": "Digital Literacy Champion",
+      "description": "Taught digital skills to 20+ people.",
+      "icon": "Monitor"
+    },
+    {
+      "id": "badge-9",
+      "name": "Women Empowerment Leader",
+      "description": "Led programs empowering 50+ women.",
+      "icon": "Venus"
+    },
+    {
+      "id": "badge-10",
+      "name": "Sports Volunteer",
+      "description": "Participated in 5+ sports events.",
+      "icon": "Trophy"
     }
   ]
 }

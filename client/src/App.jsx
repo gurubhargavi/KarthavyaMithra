@@ -12,6 +12,10 @@ import Profile from './pages/Profile';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
+import CommunityChat from './pages/CommunityChat';
+import ActivityChat from './pages/ActivityChat';
+
+
 // Protected Route Guard
 function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
@@ -37,8 +41,11 @@ function AppContent() {
           <Route path="/communities" element={<Communities />} />
           <Route path="/activities" element={<Activities />} />
           <Route path="/impact" element={<Impact />} />
+          <Route path="/community-chat/:id" element={<CommunityChat />} />
+          <Route path="/activity-chat/:id" element={<ActivityChat />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
           
           {/* Protected Routes */}
           <Route 

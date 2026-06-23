@@ -284,6 +284,46 @@
       "badges": [],
       "impactScore": 0,
       "volunteerHours": 0
+    },
+    {
+      "id": "use-1782043093102",
+      "uid": "user-1782043093102",
+      "name": "bhagi",
+      "email": "kanna@gmail.com",
+      "passwordHash": "$2a$10$XdmThqaxLvpCB678uh.W7.uCCmm4U1uUCyYU57escodHRY/HRMIZm",
+      "role": "User",
+      "avatar": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=150",
+      "bio": "Dedicated volunteer interested in making a real difference.",
+      "skills": [
+        "teaching"
+      ],
+      "interests": [
+        "Environment"
+      ],
+      "rank": "Silver",
+      "badges": [],
+      "impactScore": 0,
+      "volunteerHours": 0
+    },
+    {
+      "id": "use-1782043964311",
+      "uid": "user-1782043964311",
+      "name": "bhagi",
+      "email": "kanna1@gmail.com",
+      "passwordHash": "$2a$10$6U4/UTzJRAIITFGHeskf2.1/G1ctWULuEpMyigsGqk3dZmlgXyWee",
+      "role": "User",
+      "avatar": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=150",
+      "bio": "Dedicated volunteer interested in making a real difference.",
+      "skills": [
+        "web dev"
+      ],
+      "interests": [
+        "Education"
+      ],
+      "rank": "Silver",
+      "badges": [],
+      "impactScore": 0,
+      "volunteerHours": 0
     }
   ],
   "communities": [
@@ -294,7 +334,7 @@
       "category": "Environment",
       "bannerUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600",
       "createdBy": "user-2",
-      "membersCount": 24,
+      "membersCount": 4,
       "members": [
         "user-1",
         "user-2",
@@ -613,7 +653,8 @@
       "participants": [
         "user-3",
         "user-4",
-        "user-1782038727083"
+        "user-1782038727083",
+        "user-1782033847860"
       ],
       "maxParticipants": 15,
       "status": "upcoming",
@@ -703,7 +744,8 @@
       "organizerId": "user-6",
       "category": "Skill Workshops",
       "participants": [
-        "user-4"
+        "user-4",
+        "user-1782033847860"
       ],
       "maxParticipants": 25,
       "status": "upcoming",

@@ -9,6 +9,9 @@ const activityRoutes = require('./src/routes/activities');
 const ngoRoutes = require('./src/routes/ngo');
 const leaderboardRoutes = require('./src/routes/leaderboard');
 const notificationRoutes = require('./src/routes/notifications');
+const communityChatRoutes = require('./src/routes/communityChat');
+const activityChatRoutes = require('./src/routes/activityChat');
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,9 +29,15 @@ app.use(morgan('dev'));
 app.use('/api/auth', authRoutes);
 app.use('/api/communities', communityRoutes);
 app.use('/api/activities', activityRoutes);
+
+// Chat routes
+app.use('/api', communityChatRoutes);
+app.use('/api', activityChatRoutes);
+
 app.use('/api/ngo', ngoRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/notifications', notificationRoutes);
+
 
 // Health Check Endpoint
 app.get('/health', (req, res) => {

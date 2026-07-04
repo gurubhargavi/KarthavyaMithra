@@ -1,7 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const admin = require('firebase-admin');
+const admin = require('./firebaseAdmin');
 require('dotenv').config();
+
 
 let db;
 let isFirebase = false;
@@ -72,31 +73,28 @@ const initialData = {
 };
 
 // Check if Firebase Service Account credentials are provided in .env
-const hasFirebaseConfig = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || process.env.FIREBASE_PROJECT_ID;
+const hasFirebaseConfig =
+  process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+  process.env.FIREBASE_SERVICE_ACCOUNT_PATH ||
+  process.env.FIREBASE_PROJECT_ID;
+
 
 if (hasFirebaseConfig) {
   try {
-    let serviceAccount;
-    if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
-      serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-    }
-
-    admin.initializeApp({
-      credential: serviceAccount ? admin.credential.cert(serviceAccount) : admin.credential.applicationDefault(),
-      databaseURL: process.env.FIREBASE_DATABASE_URL
-    });
-
+    // Reuse the already-initialized Firebase Admin SDK from firebaseAdmin.js
+    // This avoids duplicate initialization with mismatched credentials/projects.
     db = admin.firestore();
     isFirebase = true;
     console.log("Database initialized in FIREBASE mode.");
   } catch (error) {
-    console.error("Failed to initialize Firebase Admin SDK, falling back to Local JSON database.", error);
+    console.error("Failed to access Firebase Firestore, falling back to Local JSON database.", error);
     setupLocalDb();
   }
 } else {
   console.log("No Firebase config detected. Initializing database in LOCAL MOCK mode.");
   setupLocalDb();
 }
+
 
 function setupLocalDb() {
   if (!fs.existsSync(dbPath)) {

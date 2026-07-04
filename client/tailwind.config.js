@@ -8,21 +8,34 @@ export default {
     extend: {
       colors: {
         brand: {
-          bg: '#F8FAFC',
-          primary: '#6D5DFC',
-          secondary: '#8B5CF6',
-          accent: '#14B8A6',
-          dark: '#0F172A',
+          bg: '#FAF7F2',
+          primary: '#C96A28',
+          secondary: '#8B5E3C',
+          dark: '#2D2A26',
+          secondaryText: '#6B5B4A',
+          accentCream: '#E8DCCF',
+          accentGreen: '#6BA368',
           white: '#FFFFFF',
-        }
+        },
+        // Semantic aliases for backwards compatibility with existing classNames
+        terracotta: '#C96A28',
+        primary: '#C96A28',
+        secondary: '#8B5E3C',
+        warmBg: '#FAF7F2',
+        beige: '#E8DCCF',
+        accent: '#6BA368',
+        secondaryBg: '#E8DCCF',
+        accentGreen: '#6BA368',
+        brandDarkText: '#2D2A26',
+        brandLightText: '#6B5B4A',
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'serif'],
         sans: ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        premium: '0 4px 20px -2px rgba(109, 93, 252, 0.08), 0 2px 8px -1px rgba(109, 93, 252, 0.04)',
-        glow: '0 0 15px rgba(109, 93, 252, 0.15)',
+        premium: '0 4px 20px -2px rgba(201, 106, 40, 0.10), 0 2px 8px -1px rgba(201, 106, 40, 0.05)',
+        glow: '0 0 15px rgba(201, 106, 40, 0.18)',
       }
     },
   },

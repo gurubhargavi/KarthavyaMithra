@@ -48,14 +48,28 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Crash visibility (prevents silent termination)
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err && err.stack ? err.stack : err);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason && reason.stack ? reason.stack : reason);
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Express Error Handler:', err.stack);
   res.status(500).json({ error: 'Internal Server Error', message: err.message });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`===================================================`);
   console.log(` KartavyaMithra Backend Server running on port ${PORT}`);
   console.log(`===================================================`);
 });
+
+server.on('error', (err) => {
+  console.error('Server listen error:', err);
+});
+

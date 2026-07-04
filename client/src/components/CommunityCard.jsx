@@ -113,8 +113,9 @@ export default function CommunityCard({ community, image, onJoin, onChat }) {
             onClick={() => onJoin?.(community?.id, isJoined)}
             className="w-full rounded-xl px-3 py-2.5 text-sm font-semibold bg-brand-primary text-brand-white hover:bg-brand-primary/90 transition"
           >
-            Join Community
+            {isJoined ? 'Leave Community' : 'Join Community'}
           </button>
+
 
           <button
             onClick={() => onChat?.(community?.id)}

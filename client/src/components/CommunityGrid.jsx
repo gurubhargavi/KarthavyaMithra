@@ -16,10 +16,16 @@ export default function CommunityGrid({
 
   const displayCommunities = hasCommunities ? communities : sampleCommunities;
 
-  const resolved = displayCommunities.slice(0, 5).map((c, index) => ({
-    ...c,
-    image: c.image || sampleImages[index % sampleImages.length],
-  }));
+  const resolved = displayCommunities
+    .slice(0, 5)
+    .map((c, index) => {
+      const isJoined = !!(user?.uid && Array.isArray(c.members) && c.members.includes(user.uid));
+      return {
+        ...c,
+        isJoined,
+        image: c.image || sampleImages[index % sampleImages.length],
+      };
+    });
 
   if (loading) {
     return (

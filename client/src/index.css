@@ -2,44 +2,80 @@
 
 @import "tailwindcss";
 
-@theme {
-  --color-brand-bg: #FAF7F2;
-  --color-brand-primary: #C96A28;
-  --color-brand-secondary: #8B5E3C;
-  --color-brand-dark: #2D2A26;
-  --color-brand-accent: #E8DCCF;
-  --color-brand-white: #FFFFFF;
+/* Tailwind v4 does not support @theme/@apply in plain CSS unless configured.
+   Use plain CSS variables and keep Tailwind directives minimal. */
+
+:root {
+  /* Design system (single source of truth) */
+  --color-brand-bg: #FAF7F2; /* Background */
+  --color-brand-primary: #C96A28; /* Primary accent */
+  --color-brand-secondary: #8B5E3C; /* Secondary accent */
+  --color-brand-dark: #2D2A26; /* Dark text */
+  --color-brand-secondary-text: #6B5B4A; /* Secondary text */
+
+  --color-brand-accent-cream: #E8DCCF; /* Accent cream */
+  --color-brand-accent-green: #6BA368; /* Accent green */
+
+  --color-brand-white: #FFFFFF; /* White */
+
+  /* Backwards-compatible aliases (don’t remove; used by existing CSS vars) */
+  --color-brand-accent: var(--color-brand-accent-green);
+  --color-brand-beige: var(--color-brand-accent-cream);
+  --color-brand-secondary-bg: var(--color-brand-accent-cream);
 
   --font-serif: "Playfair Display", serif;
   --font-sans: "Inter", sans-serif;
 
-  --shadow-premium: 0 4px 20px -2px rgba(139, 94, 60, 0.08), 0 2px 8px -1px rgba(139, 94, 60, 0.04);
-  --shadow-glow: 0 0 15px rgba(201, 106, 40, 0.15);
+  --shadow-premium: 0 4px 20px -2px rgba(201, 106, 40, 0.10), 0 2px 8px -1px rgba(201, 106, 40, 0.05);
+  --shadow-glow: 0 0 15px rgba(201, 106, 40, 0.18);
 }
+
 
 @layer base {
   body {
-    @apply bg-brand-bg text-brand-dark font-sans antialiased selection:bg-brand-accent selection:text-brand-primary;
-    background-color: #FAF7F2;
-    color: #2D2A26;
+    /* Avoid @apply directives to prevent postcss/@tailwind processing errors */
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-dark);
+    font-family: var(--font-sans);
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
+
+
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    font-family: var(--font-serif);
   }
 }
 
 /* Premium smooth transitions & glassmorphism utilities */
 .glass-panel {
   background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(232, 220, 207, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 220, 207, 0.9);
 }
 
-.premium-card {
-  @apply bg-brand-white rounded-2xl border border-brand-accent/60 shadow-premium transition-all duration-300 hover:shadow-xl hover:translate-y-[-2px];
+/* Global selection */
+::selection {
+  background: rgba(201, 106, 40, 0.18);
+  color: var(--color-brand-dark);
 }
+
+
+
+.premium-card {
+  background-color: var(--color-brand-white);
+  border-radius: 20px;
+  border: 1px solid rgba(244, 231, 211, 0.75);
+
+  box-shadow: var(--shadow-premium);
+  transition: all 300ms;
+}
+
+
 
 /* Custom premium scrollbar */
 ::-webkit-scrollbar {
@@ -48,16 +84,26 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: var(--color-brand-bg);
 }
 
+
 ::-webkit-scrollbar-thumb {
-  background: #E8DCCF;
+  background: var(--color-brand-accent-cream);
   border-radius: 4px;
 }
 
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5E3C;
+  background: var(--color-brand-secondary);
+}
+
+
+
+
+/* Default transitions */
+* {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 /* Floating animation */

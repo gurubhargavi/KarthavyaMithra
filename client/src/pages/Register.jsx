@@ -53,7 +53,7 @@ export default function Register() {
           ? `Partner NGO dedicated to community transformation.` 
           : `Dedicated volunteer interested in making a real difference.`
       });
-      navigate('/dashboard');
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Registration failed. Please check inputs.');
     } finally {

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../utils/api';
 import { motion } from 'framer-motion';
+import dashboardIllustration from '../assets/dashboard.png';
 import {
   Award,
   Clock,
@@ -111,8 +112,15 @@ export default function Dashboard() {
         const upcoming = userActivities.filter((a) => a.status === 'upcoming');
         const completed = userActivities.filter((a) => a.status === 'completed');
 
+        // Prefer backend-calculated volunteerHours on user profile.
+        // Fallback to summing completed activity hours from activity records.
+        const fallbackHours = (completed || []).reduce((sum, a) => {
+          const h = a?.hours || a?.duration || a?.hoursLogged || a?.teachingHours || 0;
+          return sum + (Number.isFinite(Number(h)) ? Number(h) : 0);
+        }, 0);
+
         setStats({
-          hours: user?.volunteerHours || 0,
+          hours: user?.volunteerHours ?? fallbackHours,
           activitiesJoined: userActivities.length,
           activitiesCompleted: completed.length,
           communitiesJoined: userCommunities.length,
@@ -153,9 +161,10 @@ export default function Dashboard() {
       >
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1400&auto=format&fit=crop&q=80"
+            src={dashboardIllustration}
             alt="Dashboard hero"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain rounded-[2rem]"
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/80 via-brand-dark/50 to-transparent" />
@@ -165,9 +174,10 @@ export default function Dashboard() {
             <Sparkles size={14} className="text-brand-primary" />
             <span className="text-xs font-semibold text-brand-primary uppercase tracking-wider">Dashboard</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-white">
-            Welcome back, {user?.name?.split(' ')[0]} 👋
-          </h1>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-white">
+              Welcome back, {user?.name?.split(' ')[0]} 👋
+            </h1>
+
           <p className="mt-2 text-base text-brand-accent/80 max-w-lg">
             Here's your impact dashboard. Track your volunteer hours, achievements, and community involvement.
           </p>
@@ -178,8 +188,8 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <motion.div whileHover={{ y: -4 }}>
           <MetricCard
-            label="Volunteer Hours"
-            value={`${stats.hours}h`}
+            label="Volunteer Hours Earned"
+            value={stats.hours}
             compliment="Service hours logged"
             icon={<Clock size={18} />}
             accent="bg-blue-100 text-blue-600"

@@ -1,44 +1,52 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 import { LogIn, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function Login() {
-  const { login, signInWithGoogle, error: authError } = useAuth();
+  const { login, signInWithGoogle, error: authError, user, loading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [localLoading, setLocalLoading] = useState(false);
   const [error, setError] = useState(null);
-  
+
   const navigate = useNavigate();
+
+  // Protected route: if already authenticated, redirect
+  useEffect(() => {
+    if (!loading && user) {
+      navigate('/');
+    }
+  }, [loading, user, navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);
-    setLoading(true);
+    setLocalLoading(true);
     try {
       await login(email, password);
-      navigate('/dashboard');
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Failed to login. Please verify credentials.');
     } finally {
-      setLoading(false);
+      setLocalLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
     setError(null);
-    setLoading(true);
+    setLocalLoading(true);
     try {
       await signInWithGoogle();
-      navigate('/dashboard');
+      navigate('/');
     } catch (err) {
       setError('Google login failed.');
     } finally {
-      setLoading(false);
+      setLocalLoading(false);
     }
   };
+
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center px-4 py-12">
@@ -88,11 +96,12 @@ export default function Login() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={localLoading}
             className="w-full py-3 bg-brand-primary text-brand-white font-semibold rounded-xl hover:bg-brand-primary/95 transition-all text-sm flex items-center justify-center gap-2"
           >
-            {loading ? 'Signing in...' : 'Sign In'} <ArrowRight size={16} />
+            {localLoading ? 'Signing in...' : 'Sign In'} <ArrowRight size={16} />
           </button>
+
         </form>
 
         <div className="relative my-6 text-center">

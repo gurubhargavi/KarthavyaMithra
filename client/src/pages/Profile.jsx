@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 import { 
@@ -243,7 +243,6 @@ export default function Profile() {
                 )}
               </div>
             </div>
-
           </div>
 
           {/* RIGHT COLUMN: REWARD BADGES */}

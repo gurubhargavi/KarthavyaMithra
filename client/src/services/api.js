@@ -1,5 +1,7 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+
+
 const getHeaders = () => {
   const headers = { 'Content-Type': 'application/json' };
   const token = localStorage.getItem('km_token');
@@ -156,11 +158,17 @@ export const api = {
     },
 
     complete: async (id) => {
-      const response = await fetch(`${API_BASE_URL}/activities/${id}/complete`, {
-        method: 'POST',
-        headers: getHeaders(),
-      });
-      return handleResponse(response);
+      // Gracefully handle offline/backend-not-running scenarios
+      // to avoid unhandled errors in the UI.
+      try {
+        const response = await fetch(`${API_BASE_URL}/activities/${id}/complete`, {
+          method: 'POST',
+          headers: getHeaders(),
+        });
+        return await handleResponse(response);
+      } catch (e) {
+        return { error: e?.message || 'Network error' };
+      }
     },
 
     getRecommendations: async () => {

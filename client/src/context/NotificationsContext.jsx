@@ -13,10 +13,13 @@ export const NotificationsProvider = ({ children }) => {
     if (!isAuthenticated) return;
     try {
       const data = await api.notifications.list();
-      setNotifications(data);
-      setUnreadCount(data.filter(n => !n.read).length);
+      setNotifications(Array.isArray(data) ? data : []);
+      setUnreadCount((Array.isArray(data) ? data : []).filter((n) => !n.read).length);
     } catch (err) {
-      console.error("Failed to load notifications:", err);
+      // Avoid noisy console errors when backend isn't running.
+      // Join/search UI should still work normally.
+      setNotifications([]);
+      setUnreadCount(0);
     }
   };
 

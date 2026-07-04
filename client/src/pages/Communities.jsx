@@ -1,30 +1,31 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import CommunityGrid from '../components/CommunityGrid';
-
-import { useAuth } from '../context/AuthContext';
-import { api } from '../utils/api';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Users,
   Search,
   Plus,
   X,
-  MapPin,
   Calendar,
   TrendingUp,
   Sparkles,
-  BookOpen,
+  MessageCircle,
+  Leaf,
   Heart,
   Zap,
   Shield,
-  Leaf,
-  Briefcase,
-  Smile,
   Globe,
-  MessageCircle,
+  BookOpen,
+  Smile,
+  Briefcase,
+  MapPin,
   Star,
   Mail,
 } from 'lucide-react';
+
+import { useAuth } from '../context/AuthContext';
+import { api } from '../utils/api';
+
+import CommunityGrid from '../components/CommunityGrid';
 
 import community1 from '../assets/community/community1.png';
 import community2 from '../assets/community/community2.png';
@@ -56,68 +57,6 @@ const CATEGORY_ICONS = {
 
 const communityImages = [community1, community2, community3, community4, community5];
 
-const getInitials = (name = '') => {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  const first = parts[0]?.[0] || '';
-  const last = parts.length > 1 ? parts[parts.length - 1]?.[0] || '' : '';
-  return (first + last).toUpperCase() || '?';
-};
-
-const Avatar = ({ name, avatar, size = 34, ring = true }) => {
-  const initials = getInitials(name);
-  const style = {
-    width: size,
-    height: size,
-  };
-
-  if (avatar) {
-    return (
-      <img
-        src={avatar}
-        alt={name || 'Avatar'}
-        style={style}
-        className={`rounded-full object-cover ${ring ? 'ring-2 ring-white/70' : ''} shadow-sm bg-brand-accent/20`}
-        loading="lazy"
-        onError={(e) => {
-          e.currentTarget.style.display = 'none';
-        }}
-      />
-    );
-  }
-
-  return (
-    <div
-      style={style}
-      className={`rounded-full bg-brand-accent/30 text-brand-dark/70 ${ring ? 'ring-2 ring-white/70' : ''} shadow-sm flex items-center justify-center font-bold text-[12px] select-none`}
-      aria-hidden="true"
-    >
-      {initials}
-    </div>
-  );
-};
-
-const MemberAvatars = ({ members = [], max = 5 }) => {
-  const safeMembers = Array.isArray(members) ? members : [];
-  if (!safeMembers.length) return null;
-  const visible = safeMembers.slice(0, max);
-  const remaining = safeMembers.length - visible.length;
-
-  return (
-    <div className="flex items-center -space-x-2">
-      {visible.map((m, i) => (
-        <div key={m.uid || m.id || i} className="relative group">
-          <Avatar name={m.name || m.username || 'Member'} avatar={m.avatar} size={28} />
-        </div>
-      ))}
-      {remaining > 0 && (
-        <div className="w-7 h-7 rounded-full border-2 border-white bg-brand-accent/30 flex items-center justify-center text-[9px] font-bold text-brand-dark/60 shadow-sm">
-          +{remaining}
-        </div>
-      )}
-    </div>
-  );
-};
-
 export default function Communities() {
   const { user, isAuthenticated } = useAuth();
   const [communities, setCommunities] = useState([]);
@@ -144,6 +83,7 @@ export default function Communities() {
         ...(search && { search }),
       });
 
+      // If backend returns empty, use local sample UI.
       if (!Array.isArray(data) || data.length === 0) {
         const sample = [
           {
@@ -183,8 +123,7 @@ export default function Communities() {
             id: 'sample-3',
             name: 'Health & Wellness Volunteers',
             category: 'Health',
-            description:
-              'Health camps, awareness drives, and support sessions for local communities.',
+            description: 'Health camps, awareness drives, and support sessions for local communities.',
             members: [
               { name: 'Neha', avatar: null },
               { name: 'Arjun', avatar: null },
@@ -195,48 +134,14 @@ export default function Communities() {
             createdAt: new Date().toISOString().split('T')[0],
             image: communityImages[2],
           },
-          {
-            id: 'sample-4',
-            name: 'Youth Sports Fellowship',
-            category: 'Sports',
-            description: 'Inclusive sports meetups that build teamwork and confidence through play.',
-            members: [
-              { name: 'Kunal', avatar: null },
-              { name: 'Sara', avatar: null },
-              { name: 'Eshan', avatar: null },
-              { name: 'Zoya', avatar: null },
-              { name: 'Kabir', avatar: null },
-            ],
-            location: 'Delhi, India',
-            leader: { name: 'Rizwan', avatar: null },
-            createdAt: new Date().toISOString().split('T')[0],
-            image: communityImages[3],
-          },
-          {
-            id: 'sample-5',
-            name: 'Women Empowerment Network',
-            category: 'Women Empowerment',
-            description:
-              'Mentorship and skill-building circles supporting women empowerment and leadership.',
-            members: [
-              { name: 'Lakshmi', avatar: null },
-              { name: 'Shreya', avatar: null },
-              { name: 'Nandini', avatar: null },
-              { name: 'Anita', avatar: null },
-            ],
-            location: 'Chennai, India',
-            leader: { name: 'Sujatha', avatar: null },
-            createdAt: new Date().toISOString().split('T')[0],
-            image: communityImages[4],
-          },
         ];
 
-        const enrichedSample = sample.map((community, idx) => ({
-          ...community,
+        const enrichedSample = sample.map((c, idx) => ({
+          ...c,
           rating: 4 + (idx % 2),
           activitiesCount: 8 + idx * 2,
           isNew: idx === 0,
-          isTrending: community.members?.length >= 3,
+          isTrending: (c.members?.length || 0) >= 3,
         }));
 
         setCommunities(enrichedSample);
@@ -288,19 +193,23 @@ export default function Communities() {
       alert('Please login to join communities!');
       return;
     }
+
     try {
       if (isJoined) {
         await api.communities.leave(id);
       } else {
         await api.communities.join(id);
       }
+
       await loadCommunities();
+
       if (selectedCommunity?.id === id) {
         const fresh = await api.communities.get(id);
         setSelectedCommunity(fresh);
       }
     } catch (err) {
-      alert(err.message || 'Failed to update membership');
+      // Avoid noisy console crashes when backend isn't running.
+      alert(err?.message || 'Failed to update membership');
     }
   };
 
@@ -335,29 +244,18 @@ export default function Communities() {
 
   const totalMembers = communities.reduce((sum, comm) => sum + (comm.members?.length || 0), 0);
 
-  const statistics = [
-    { value: totalMembers, label: 'Total Members', desc: 'Across all communities', icon: Users },
-    { value: communities.length, label: 'Communities', desc: 'Active and growing', icon: Sparkles },
-    { value: Math.floor(communities.length * 2.5), label: 'Activities', desc: 'Organized this month', icon: Calendar },
-    { value: Math.floor(totalMembers * 0.3), label: 'Active Today', desc: 'Community builders', icon: TrendingUp },
-  ];
+  // Derive stable join state for the featured (UI) cards.
+  // Backend communities are loaded in `communities` with real ids.
+  const featuredBackendIndex = React.useMemo(() => {
+    if (!Array.isArray(communities) || communities.length === 0) return new Map();
+    return new Map(communities.map((c) => [c.id, c]));
+  }, [communities]);
 
-  const formatDate = (dateStr) => {
-    if (!dateStr) return '';
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  };
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      {/* HERO SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="space-y-6"
-        >
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="space-y-6">
           <div className="inline-flex items-center gap-2 bg-brand-accent/50 text-brand-secondary px-4 py-1.5 rounded-full text-sm font-semibold backdrop-blur">
             <Sparkles size={16} className="text-brand-primary" />
             <span>Premium NGO-style communities, built for real-world impact</span>
@@ -392,12 +290,8 @@ export default function Communities() {
 
           <div className="flex flex-wrap gap-3">
             <button
-              onClick={() => {
-                const el = document.getElementById('communities-search');
-                el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }}
-              className="px-6 py-3 font-semibold bg-brand-primary text-brand-white rounded-xl hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/10 transition-all duration-200 flex items-center gap-2 group"
-              aria-label="Search communities"
+              onClick={() => document.getElementById('communities-search')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="px-6 py-3 font-semibold bg-brand-primary text-brand-white rounded-xl hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/10 transition-all duration-200 flex items-center gap-2"
             >
               <Search size={18} />
               Search Communities
@@ -412,7 +306,6 @@ export default function Communities() {
                 setShowCreateModal(true);
               }}
               className="px-6 py-3 font-semibold border border-brand-secondary/40 text-brand-secondary rounded-xl hover:bg-brand-accent/20 transition-all duration-200 flex items-center gap-2"
-              aria-label="Create community"
             >
               <Plus size={18} />
               Create Community
@@ -420,14 +313,8 @@ export default function Communities() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.08 }}
-          className="relative"
-        >
+        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.08 }} className="relative">
           <div className="absolute inset-0 bg-brand-accent/20 blur-3xl -z-10 rounded-full scale-75" />
-
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-3xl overflow-hidden border-4 border-brand-white bg-gradient-to-br from-brand-accent/20 to-brand-primary/10 shadow-xl">
               <img
@@ -449,7 +336,6 @@ export default function Communities() {
         </motion.div>
       </section>
 
-      {/* STATISTICS SECTION */}
       <section className="bg-brand-accent/30 py-16 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -457,35 +343,47 @@ export default function Communities() {
             <p className="text-brand-dark/60 mt-2">Our growing network of changemakers and community builders.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {statistics.map((stat, i) => {
-              const Icon = stat.icon;
-              return (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                  key={i}
-                  className="premium-card p-6 flex flex-col items-center text-center relative overflow-hidden group"
-                >
-                  <div className="p-3 bg-brand-accent/40 rounded-xl text-brand-primary mb-4 group-hover:scale-110 transition-transform">
-                    <Icon size={24} />
-                  </div>
-                  <h3 className="text-3xl md:text-4xl font-bold text-brand-dark font-sans leading-none">{stat.value}</h3>
-                  <span className="font-semibold text-brand-dark/80 mt-2 text-sm md:text-base">{stat.label}</span>
-                  <span className="text-xs text-brand-dark/50 mt-1">{stat.desc}</span>
-                </motion.div>
-              );
-            })}
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="premium-card p-6 flex flex-col items-center text-center relative overflow-hidden group">
+              <div className="p-3 bg-brand-accent/40 rounded-xl text-brand-primary mb-4 group-hover:scale-110 transition-transform">
+                <Users size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-brand-dark font-sans leading-none">{totalMembers}</h3>
+              <span className="font-semibold text-brand-dark/80 mt-2 text-sm md:text-base">Total Members</span>
+              <span className="text-xs text-brand-dark/50 mt-1">Across all communities</span>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="premium-card p-6 flex flex-col items-center text-center relative overflow-hidden group">
+              <div className="p-3 bg-brand-accent/40 rounded-xl text-brand-primary mb-4 group-hover:scale-110 transition-transform">
+                <Sparkles size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-brand-dark font-sans leading-none">{communities.length}</h3>
+              <span className="font-semibold text-brand-dark/80 mt-2 text-sm md:text-base">Communities</span>
+              <span className="text-xs text-brand-dark/50 mt-1">Active and growing</span>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="premium-card p-6 flex flex-col items-center text-center relative overflow-hidden group">
+              <div className="p-3 bg-brand-accent/40 rounded-xl text-brand-primary mb-4 group-hover:scale-110 transition-transform">
+                <Calendar size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-brand-dark font-sans leading-none">{Math.floor(communities.length * 2.5)}</h3>
+              <span className="font-semibold text-brand-dark/80 mt-2 text-sm md:text-base">Activities</span>
+              <span className="text-xs text-brand-dark/50 mt-1">Organized this month</span>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="premium-card p-6 flex flex-col items-center text-center relative overflow-hidden group">
+              <div className="p-3 bg-brand-accent/40 rounded-xl text-brand-primary mb-4 group-hover:scale-110 transition-transform">
+                <TrendingUp size={24} />
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-brand-dark font-sans leading-none">{Math.floor(totalMembers * 0.3)}</h3>
+              <span className="font-semibold text-brand-dark/80 mt-2 text-sm md:text-base">Active Today</span>
+              <span className="text-xs text-brand-dark/50 mt-1">Community builders</span>
+            </motion.div>
           </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Search & Filters */}
         <div className="premium-card p-6 mb-8">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2 relative">
+
               <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-dark/40" />
               <input
                 id="communities-search"
@@ -496,6 +394,7 @@ export default function Communities() {
                 className="w-full rounded-xl border border-brand-accent/30 bg-brand-bg pl-10 pr-4 py-3 text-sm outline-none focus:border-brand-primary focus:bg-brand-white transition"
               />
             </div>
+
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -508,6 +407,7 @@ export default function Communities() {
                 </option>
               ))}
             </select>
+
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -520,20 +420,7 @@ export default function Communities() {
           </div>
         </div>
 
-        {/* Communities Grid */}
-        <CommunityGrid
-          loading={loading}
-          communities={sortedCommunities}
-          isAuthenticated={isAuthenticated}
-          user={user}
-          onJoin={(id, isJoined) => handleJoinLeave(id, isJoined)}
-          onChat={(id) => {
-            window.location.href = `/community-chat/${id}`;
-          }}
-          onCreateCommunity={() => setShowCreateModal(true)}
-        />
-
-        {/* Featured Communities (custom 6-card grid) */}
+        {/* Explore Featured Communities (keep UI cards, but map join to backend IDs) */}
         <div className="mt-10">
           <div className="text-center max-w-2xl mx-auto mb-6">
             <h2 className="text-2xl md:text-3xl font-bold font-serif text-brand-dark">Explore Featured Communities</h2>
@@ -544,8 +431,8 @@ export default function Communities() {
             {(
               [
                 {
-                  id: 'green-earth-club',
-                  name: 'Green Earth Club',
+                  id: 'green-earth-volunteers',
+                  name: 'Green Earth Volunteers',
                   category: 'Environment',
                   membersCount: 128,
                   location: 'Bangalore, India',
@@ -553,8 +440,8 @@ export default function Communities() {
                   image: community1,
                 },
                 {
-                  id: 'youth-teaching-network',
-                  name: 'Youth Teaching Network',
+                  id: 'education-for-all',
+                  name: 'Education For All',
                   category: 'Education',
                   membersCount: 96,
                   location: 'Pune, India',
@@ -562,8 +449,8 @@ export default function Communities() {
                   image: community2,
                 },
                 {
-                  id: 'blood-donation-heroes',
-                  name: 'Blood Donation Heroes',
+                  id: 'blood-donors-network',
+                  name: 'Blood Donors Network',
                   category: 'Health',
                   membersCount: 172,
                   location: 'Hyderabad, India',
@@ -580,8 +467,8 @@ export default function Communities() {
                   image: community4,
                 },
                 {
-                  id: 'animal-welfare-team',
-                  name: 'Animal Welfare Team',
+                  id: 'animal-care-society',
+                  name: 'Animal Care Society',
                   category: 'Health',
                   membersCount: 115,
                   location: 'Mumbai, India',
@@ -589,17 +476,33 @@ export default function Communities() {
                   image: community5,
                 },
                 {
-                  id: 'rural-development-forum',
-                  name: 'Rural Development Forum',
+                  id: 'disaster-relief-team',
+                  name: 'Disaster Relief Team',
                   category: 'Rural Development',
                   membersCount: 82,
                   location: 'Nagpur, India',
-                  description: 'Local initiatives that improve livelihoods and strengthen rural communities.',
+                  description: 'Rapid response initiatives that improve resilience during emergencies.',
                   image: community1,
                 },
               ]
             ).map((c) => {
-              const joined = c.membersCount > 0 && false;
+              // Featured cards keep the UI look, but join/leave uses the REAL backend community id when available.
+              const serverCommunity = Array.isArray(sortedCommunities)
+                ? sortedCommunities.find((x) => x?.id === c.id)
+                : null;
+
+              // Fallback: if backend doesn't have these hardcoded IDs, bind join/leave to the first 6 backend communities.
+              const fallbackBackend = Array.isArray(sortedCommunities)
+                ? sortedCommunities.find((x) => x?.name === c.name) || sortedCommunities.find(Boolean)
+                : null;
+
+              const backendId = serverCommunity?.id || fallbackBackend?.id;
+
+              // Use the backend community by resolved id (more reliable than using fallback object).
+              const joinedSource = backendId ? featuredBackendIndex.get(backendId) : null;
+              const joined = !!(user?.uid && Array.isArray(joinedSource?.members) && joinedSource.members.includes(user.uid));
+
+
               return (
                 <motion.div
                   key={c.id}
@@ -608,7 +511,6 @@ export default function Communities() {
                   whileHover={{ y: -8, transition: { duration: 0.25, ease: 'easeOut' } }}
                   className="premium-card overflow-hidden rounded-2xl bg-brand-white shadow-md hover:shadow-xl border border-brand-accent/20 transition-all duration-300 group flex flex-col"
                 >
-                  {/* Top content */}
                   <div className="p-5 flex flex-col flex-1">
                     <div>
                       <h3 className="text-lg font-bold font-serif text-brand-dark group-hover:text-brand-primary transition-colors leading-tight">
@@ -623,23 +525,20 @@ export default function Communities() {
                     <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-brand-dark/60">
                       <div className="flex items-center gap-2 bg-brand-accent/20 px-2.5 py-1 rounded-md">
                         <Users size={11} className="text-brand-primary/60" />
-                        <span>{c.membersCount} Members</span>
+                        <span>{(serverCommunity || fallbackBackend)?.members?.length || c.membersCount} Members</span>
                       </div>
                       <div className="flex items-center gap-2 bg-brand-accent/20 px-2.5 py-1 rounded-md">
                         <MapPin size={11} className="text-brand-primary/60" />
-                        <span className="truncate">{c.location}</span>
+                        <span className="truncate">{(serverCommunity || fallbackBackend)?.location || c.location}</span>
                       </div>
                     </div>
 
-                    <p className="text-sm text-brand-dark/70 leading-relaxed line-clamp-2 mt-3">
-                      {c.description}
-                    </p>
+                    <p className="text-sm text-brand-dark/70 leading-relaxed line-clamp-2 mt-3">{c.description}</p>
 
-                    {/* Actions */}
                     <div className="mt-auto pt-4 border-t border-brand-accent/30 flex gap-2.5">
                       <button
                         onClick={() => {
-                          window.location.href = `/community-chat/${c.id}`;
+                          if (backendId) window.location.href = `/community-chat/${backendId}`;
                         }}
                         className="flex-1 rounded-xl border-2 border-brand-accent/30 px-3 py-2.5 text-sm font-semibold text-brand-dark/80 hover:border-brand-primary hover:text-brand-primary hover:bg-brand-primary/5 transition-all duration-200 flex items-center justify-center gap-2"
                       >
@@ -648,22 +547,18 @@ export default function Communities() {
                       </button>
 
                       <button
+                        disabled={!backendId}
                         onClick={() => {
-                          // Uses existing backend join/leave logic.
-                          if (!isAuthenticated) {
-                            alert('Please login to join communities!');
-                            return;
-                          }
-                          handleJoinLeave(c.id, joined);
+                          if (!backendId) return;
+                          handleJoinLeave(backendId, joined);
                         }}
-                        className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-brand-primary text-brand-white hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/25"
+                        className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-brand-primary text-brand-white hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/25 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        Join / Leave
+                        {joined ? 'Leave' : 'Join'}
                       </button>
                     </div>
                   </div>
 
-                  {/* Bottom image */}
                   <div className="w-full">
                     <img
                       src={c.image}
@@ -682,124 +577,9 @@ export default function Communities() {
           </div>
         </div>
 
-        {false && (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {sortedCommunities.slice(0, 6).map((community, index) => {
-              const isJoined = community.members?.includes(user?.uid);
-              const safeImage = community.image || communityImages[index % communityImages.length];
 
-              return (
-                <motion.div
-                  key={community.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -8, transition: { duration: 0.25, ease: 'easeOut' } }}
-                  className="premium-card overflow-hidden rounded-xl shadow-lg hover:shadow-2xl hover:shadow-brand-primary/15 transition-all duration-300 group flex flex-col bg-brand-white border border-brand-accent/20"
-                >
-                  {/* Large Cartoon Image (~40% of card height) */}
-                  <div
-                    className="relative overflow-hidden bg-gradient-to-br from-brand-accent/20 to-brand-primary/10"
-                    style={{ minHeight: '220px', maxHeight: '220px' }}
-                  >
-                    <img
-                      src={safeImage}
-                      alt={community.name}
-                      className="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = communityImages[index % communityImages.length];
-                      }}
-                    />
-
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-white/90 backdrop-blur-sm text-brand-primary shadow-lg border border-brand-accent/30">
-                        {CATEGORY_ICONS[community.category]}
-                        {community.category}
-                      </span>
-                    </div>
-                    {/* Members Count Badge */}
-                    <div className="absolute top-4 right-4">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-sm text-brand-dark shadow-lg border border-brand-accent/30">
-                        <Users size={13} className="text-brand-primary" />
-                        {community.members.length}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-5 flex flex-col flex-1 gap-1.5">
-                    {/* Community Name */}
-                    <h3 className="text-lg font-bold font-serif text-brand-dark group-hover:text-brand-primary transition-colors leading-tight">
-                      {community.name}
-                    </h3>
-
-                    {/* Location & Date Created */}
-                    <div className="flex items-center gap-4 text-xs text-brand-dark/50 mt-0.5">
-                      <span className="flex items-center gap-1.5 bg-brand-accent/20 px-2.5 py-1 rounded-md">
-                        <MapPin size={11} className="text-brand-primary/60" />
-                        {community.location}
-                      </span>
-                      <span className="flex items-center gap-1.5 bg-brand-accent/20 px-2.5 py-1 rounded-md">
-                        <Calendar size={11} className="text-brand-primary/60" />
-                        {formatDate(community.createdAt)}
-                      </span>
-                    </div>
-
-                    {/* Short Description */}
-                    <p className="text-sm text-brand-dark/70 leading-relaxed line-clamp-2 mt-2 mb-2">
-                      {community.description}
-                    </p>
-
-                    {/* Spacer */}
-                    <div className="flex-1"></div>
-
-                    {/* Action Buttons */}
-                    <div className="flex gap-2.5 pt-2 border-t border-brand-accent/30 mt-1">
-                      {/* Chat Button */}
-                      <button
-                        onClick={() => {
-                          window.location.href = `/community-chat/${community.id}`;
-                        }}
-                        className="flex-1 rounded-xl border-2 border-brand-accent/30 px-3 py-2.5 text-sm font-semibold text-brand-dark/80 hover:border-brand-primary hover:text-brand-primary hover:bg-brand-primary/5 transition-all duration-200 flex items-center justify-center gap-2"
-                      >
-                        <MessageCircle size={15} />
-                        Chat
-                      </button>
-                      {/* Join/Leave Button */}
-                      <button
-                        onClick={() => handleJoinLeave(community.id, isJoined)}
-                        className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
-                          isJoined
-                            ? 'bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 hover:shadow-md'
-                            : 'bg-brand-primary text-brand-white hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/25'
-                        }`}
-                      >
-                        {isJoined ? 'Leave' : 'Join'}
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Create Community Button (FAB) */}
-        {isAuthenticated && (
-          <motion.button
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setShowCreateModal(true)}
-            className="fixed bottom-8 right-8 w-14 h-14 bg-brand-primary text-brand-white rounded-full shadow-lg hover:bg-brand-primary/90 flex items-center justify-center z-40"
-          >
-            <Plus size={24} />
-          </motion.button>
-        )}
       </div>
+
 
       {/* Create Community Modal */}
       <AnimatePresence>
@@ -813,24 +593,13 @@ export default function Communities() {
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl font-bold text-brand-dark">Create Community</h3>
-                <button
-                  onClick={() => setShowCreateModal(false)}
-                  className="p-2 hover:bg-brand-accent/20 rounded-lg transition"
-                >
+                <button onClick={() => setShowCreateModal(false)} className="p-2 hover:bg-brand-accent/20 rounded-lg transition">
                   <X size={20} />
                 </button>
               </div>
 
-              {formError && (
-                <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
-                  {formError}
-                </div>
-              )}
-              {formSuccess && (
-                <div className="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
-                  {formSuccess}
-                </div>
-              )}
+              {formError && <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{formError}</div>}
+              {formSuccess && <div className="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{formSuccess}</div>}
 
               <form onSubmit={handleCreateCommunity} className="space-y-4">
                 <label className="block">
@@ -881,10 +650,7 @@ export default function Communities() {
                   />
                 </label>
 
-                <button
-                  type="submit"
-                  className="w-full bg-brand-primary text-brand-white rounded-lg px-4 py-3 font-semibold hover:bg-brand-primary/90 transition"
-                >
+                <button type="submit" className="w-full bg-brand-primary text-brand-white rounded-lg px-4 py-3 font-semibold hover:bg-brand-primary/90 transition">
                   Create Community
                 </button>
               </form>

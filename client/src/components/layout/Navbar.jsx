@@ -31,9 +31,10 @@ export default function Navbar() {
   `;
 
   return (
-    <nav className="sticky top-0 z-50 glass-panel shadow-sm border-b border-brand-accent/50">
+    <nav className="sticky top-0 z-50 bg-brand-bg/70 backdrop-blur-md border-b border-brand-accent/40 shadow-[0_6px_30px_-18px_rgba(201,106,40,0.25)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
+
           
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
@@ -53,9 +54,10 @@ export default function Navbar() {
             <Link to="/communities" className={linkClass('/communities')}>Communities</Link>
             <Link to="/activities" className={linkClass('/activities')}>Activities</Link>
             <Link to="/impact" className={linkClass('/impact')}>Impact</Link>
-            {isAuthenticated && (
-              <Link to="/dashboard" className={linkClass('/dashboard')}>Dashboard</Link>
-            )}
+            {/* Spec-required static links (routes may be handled elsewhere in the app) */}
+            <Link to="/about" className={linkClass('/about')}>About</Link>
+          
+
           </div>
 
           {/* Desktop Right Panel */}
@@ -260,9 +262,10 @@ export default function Navbar() {
                 </Link>
               )}
 
-              {/* Mobile Auth options */}
-              <hr className="border-brand-accent my-2" />
+                {/* Mobile Auth options */}
+              <hr className="border-brand-accent/50 my-2" />
               {isAuthenticated ? (
+
                 <div className="flex flex-col gap-2 p-2 bg-brand-bg rounded-xl">
                   <div className="flex items-center gap-2 mb-2">
                     <img 

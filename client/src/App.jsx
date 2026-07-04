@@ -9,6 +9,7 @@ import Communities from './pages/Communities';
 import Activities from './pages/Activities';
 import Impact from './pages/Impact';
 import Profile from './pages/Profile';
+import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Register from './pages/Register';
 
@@ -18,6 +19,8 @@ import ActivityChat from './pages/ActivityChat';
 
 // Protected Route Guard
 function ProtectedRoute({ children }) {
+  // Theme toggle is part of Settings; auth flow must remain stable.
+
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
@@ -61,6 +64,14 @@ function AppContent() {
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/settings" 
+            element={
+              <ProtectedRoute>
+                <Settings />
               </ProtectedRoute>
             } 
           />

@@ -35,10 +35,10 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative overflow-x-hidden pt-2">
       
       {/* HERO SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         
         {/* Left Side */}
         <motion.div 
@@ -113,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* STATISTICS SECTION */}
-      <section className="bg-brand-accent/30 py-16 border-y border-brand-accent/60">
+      <section className="bg-brand-accent/30 py-12 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Our Collective Footprint</h2>
@@ -145,7 +145,7 @@ export default function Home() {
       </section>
 
       {/* FEATURES SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Built for Real-World Impact</h2>
           <p className="text-brand-dark/60 mt-2">Powerful tools designed for students, community builders, and NGOs.</p>

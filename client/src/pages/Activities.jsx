@@ -390,7 +390,7 @@ export default function Activities() {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       {/* HERO SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -493,9 +493,9 @@ export default function Activities() {
       </section>
 
       {/* STATISTICS SECTION */}
-      <section className="bg-brand-accent/30 py-16 border-y border-brand-accent/60">
+      <section className="bg-brand-accent/30 py-12 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="text-center max-w-2xl mx-auto mb-8">
             <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Activity Impact Overview</h2>
             <p className="text-brand-dark/60 mt-2">Track our collective volunteer contributions and community engagement.</p>
           </div>
@@ -524,7 +524,7 @@ export default function Activities() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Search & Filters */}
         <div className="premium-card p-6 mb-8">
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
@@ -748,6 +748,7 @@ export default function Activities() {
                 <h3 className="text-2xl font-bold text-brand-dark">Create Activity</h3>
                 <button
                   onClick={() => setShowCreateModal(false)}
+                  aria-label="Close Create Activity modal"
                   className="p-2 hover:bg-brand-accent/20 rounded-lg transition"
                 >
                   <X size={20} />
@@ -864,7 +865,7 @@ export default function Activities() {
                   </button>
                 </div>
 
-                <div className="p-6 space-y-6 max-h-[calc(90vh-14rem)] overflow-y-auto">
+      <div className="p-4 space-y-4 max-h-[calc(90vh-14rem)] overflow-y-auto">
                   <div>
                     <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-accent/20 text-brand-primary shadow-sm border border-brand-accent/20">
                       {selectedActivity.category}

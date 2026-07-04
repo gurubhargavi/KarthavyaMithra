@@ -53,9 +53,9 @@ export default function Navbar() {
                 className="p-2 rounded-xl text-white inline-flex items-center justify-center"
                 style={logoBadgeStyle}
               >
-                <Award size={22} />
+                <Award size={26} />
               </span>
-              <span className="font-serif text-2xl font-bold tracking-tight text-[#2C2A27]">
+              <span className="font-serif text-3xl font-bold tracking-tight text-[#2C2A27]">
                 Kartavya
                 <span className="text-[#C96A28]">Mithra</span>
               </span>

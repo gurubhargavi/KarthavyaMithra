@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationsProvider } from './context/NotificationsContext';
 import Navbar from './components/layout/Navbar';
+import AIAssistant from './components/AIAssistant';
 import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
 import Communities from './pages/Communities';
@@ -12,9 +13,9 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
 import Register from './pages/Register';
-
 import CommunityChat from './pages/CommunityChat';
 import ActivityChat from './pages/ActivityChat';
+import Assistant from './pages/Assistant';
 
 
 // Protected Route Guard
@@ -44,42 +45,21 @@ function AppContent() {
           <Route path="/communities" element={<Communities />} />
           <Route path="/activities" element={<Activities />} />
           <Route path="/impact" element={<Impact />} />
+          <Route path="/assistant" element={<Assistant />} />
           <Route path="/community-chat/:id" element={<CommunityChat />} />
           <Route path="/activity-chat/:id" element={<ActivityChat />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-
-          
           {/* Protected Routes */}
-          <Route 
-            path="/dashboard" 
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/profile" 
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/settings" 
-            element={
-              <ProtectedRoute>
-                <Settings />
-              </ProtectedRoute>
-            } 
-          />
-
+          <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
           {/* Fallback redirect */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {/* AI Assistant — available on every page */}
+      <AIAssistant />
     </div>
   );
 }

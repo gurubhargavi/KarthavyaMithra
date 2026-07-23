@@ -67,13 +67,13 @@
 
 
 .premium-card {
-  background-color: var(--color-brand-white);
+  background-color: #FFFDFC;
   border-radius: 20px;
-  border: 1px solid rgba(244, 231, 211, 0.75);
-
+  border: 1px solid rgba(232, 220, 207, 0.75);
   box-shadow: var(--shadow-premium);
   transition: all 300ms;
 }
+
 
 
 
@@ -101,9 +101,23 @@
 
 
 
-/* Default transitions */
-* {
+/* Default transitions (exclude form elements to avoid animation conflicts) */
+*:not(textarea):not(input):not(select) {
   transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+/* ── AI Assistant inputs — force black text, white bg, gray placeholder ── */
+.ai-assistant-textarea,
+textarea.ai-assistant-textarea {
+  color: #111827 !important;
+  background-color: #ffffff !important;
+  caret-color: #C96A28 !important;
+}
+
+.ai-assistant-textarea::placeholder,
+textarea.ai-assistant-textarea::placeholder {
+  color: #9CA3AF !important;
+  opacity: 1 !important;
 }
 
 /* Floating animation */

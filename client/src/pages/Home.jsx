@@ -47,35 +47,52 @@ export default function Home() {
           transition={{ duration: 0.6 }}
           className="space-y-6"
         >
-          <div className="inline-flex items-center gap-2 bg-brand-accent/50 text-brand-secondary px-4 py-1.5 rounded-full text-sm font-semibold">
-            <Sparkles size={16} className="text-brand-primary" />
-            <span>Transforming free time into social value</span>
-          </div>
+        <div
+  className="
+    inline-flex items-center gap-2
+    px-5 py-2
+    rounded-full
+    bg-[#FDF9F5]
+    border border-[#D8D3CC]
+    shadow-[0_6px_18px_rgba(0,0,0,0.08)]
+  "
+>
+  <Sparkles
+    size={16}
+    className="text-[#C96A28] drop-shadow-[0_1px_2px_rgba(201,106,40,0.25)]"
+  />
+
+  <span className="text-[#4A4A4A] text-[13px] font-medium">
+    Transforming free time into social value
+  </span>
+</div>
+
           
-          <h4 className="text-lg md:text-xl font-medium text-brand-dark/80">
+          
+          <h4 className="text-lg md:text-xl font-bold font-serif text-brand-dark">
             Hello, {isAuthenticated ? user.name : 'Changemaker'} 👋
+
           </h4>
-          
-          <h1 className="text-4xl md:text-6xl font-bold font-serif leading-[1.1] text-brand-dark">
+      <h1 className="text-4xl md:text-6xl font-bold font-serif leading-[1.1] text-brand-dark">
             Transforming Free Time<br />
-            Into <span className="text-brand-primary italic">Meaningful</span><br />
+Into <span className="text-[#C96A28] italic">Meaningful</span><br />
             Social Impact
+
           </h1>
-          
-          <p className="text-base md:text-lg text-brand-dark/70 font-normal leading-relaxed max-w-xl">
+            <p className="text-base md:text-lg text-brand-dark/70 font-normal leading-relaxed max-w-xl">
             A volunteer and community-driven platform connecting youth through real-world activities where social contribution meets collaboration, leadership, and personal growth.
           </p>
 
-          <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-4 pt-2">
             <Link 
               to="/communities"
-              className="px-6 py-3 font-semibold bg-brand-primary text-brand-white rounded-xl hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/10 transition-all flex items-center gap-2 group"
+              className="px-6 py-3 font-semibold bg-[#C96A28] text-white rounded-xl hover:bg-[#C96A28]/90 hover:shadow-lg hover:shadow-[#C96A28]/10 transition-all flex items-center gap-2 group"
             >
-              Join Community <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <span className="text-white">Join Community</span> <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link 
               to="/activities"
-              className="px-6 py-3 font-semibold border border-brand-secondary/40 text-brand-secondary rounded-xl hover:bg-brand-accent/20 transition-all"
+              className="px-6 py-3 font-semibold border border-brand-secondary/40 text-brand-secondary rounded-xl hover:bg-brand-accentCream transition-all"
             >
               Explore Activities
             </Link>
@@ -90,10 +107,10 @@ export default function Home() {
           className="relative flex justify-center items-center gap-6"
         >
           {/* Decorative background shape */}
-          <div className="absolute inset-0 bg-brand-accent/20 blur-3xl -z-10 rounded-full scale-75"></div>
+          <div className="absolute inset-0 bg-brand-accentCream opacity-40 blur-3xl -z-10 rounded-full scale-75"></div>
           
           {/* Image 1: Students Collaborating (Organic Blob Shape) */}
-          <div className="w-[48%] relative animate-float shadow-xl rounded-full overflow-hidden border-4 border-brand-white">
+          <div className="w-[48%] relative animate-float shadow-xl rounded-full overflow-hidden border-4 border-brand-accentCream">
             <img 
               src="/assets/students_collaborating.png" 
               alt="Students Collaborating" 
@@ -102,7 +119,7 @@ export default function Home() {
           </div>
 
           {/* Image 2: Volunteers Helping (Organic Rounded shape) */}
-          <div className="w-[48%] relative shadow-xl rounded-[40px] overflow-hidden border-4 border-brand-white mt-12 hover:translate-y-[-5px] transition-transform duration-300">
+          <div className="w-[48%] relative shadow-xl rounded-[40px] overflow-hidden border-4 border-brand-accentCream mt-12 hover:translate-y-[-5px] transition-transform duration-300">
             <img 
               src="/assets/volunteers_helping.png" 
               alt="Volunteers Helping" 
@@ -113,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* STATISTICS SECTION */}
-      <section className="bg-brand-accent/30 py-12 border-y border-brand-accent/60">
+      <section className="bg-brand-accentCream py-12 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Our Collective Footprint</h2>
@@ -255,28 +272,28 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-brand-dark text-brand-bg pt-16 pb-8 border-t border-brand-accent/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <footer className="bg-[#111111] text-[#FFFFFF] pt-[76px] pb-[76px] border-t border-[#111111]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           
           <div className="space-y-4">
-            <span className="font-serif text-2xl font-bold tracking-tight text-brand-white">
-              Kartavya<span className="text-brand-primary">Mithra</span>
+            <span className="font-serif text-2xl font-bold tracking-tight text-white">
+              Kartavya<span className="text-[#C96A28]">Mithra</span>
             </span>
-            <p className="text-brand-bg/60 text-xs leading-relaxed">
+            <p className="text-[#CFCFCF] text-xs leading-relaxed max-w-xs">
               A premium youth impact network making civic service and NGO support highly accessible, collaborative, and gamified.
             </p>
-            <div className="flex gap-3 text-brand-bg/70">
+            <div className="flex gap-3 text-[#BDBDBD]">
               <a href="#" className="hover:text-brand-primary transition-colors text-xs">GitHub</a>
-              <span className="text-brand-bg/25">|</span>
+              <span className="text-white/20">|</span>
               <a href="#" className="hover:text-brand-primary transition-colors text-xs">LinkedIn</a>
-              <span className="text-brand-bg/25">|</span>
+              <span className="text-white/20">|</span>
               <a href="#" className="hover:text-brand-primary transition-colors text-xs">Email</a>
             </div>
           </div>
 
           <div>
-            <h4 className="font-serif text-brand-white font-semibold mb-4 text-sm tracking-wider uppercase">Explore</h4>
-            <ul className="space-y-2 text-xs text-brand-bg/70">
+            <h4 className="font-serif text-white font-semibold mb-5 text-sm tracking-wider uppercase">Explore</h4>
+            <ul className="space-y-3 text-xs text-[#BDBDBD]">
               <li><Link to="/communities" className="hover:text-brand-primary transition-colors">Communities</Link></li>
               <li><Link to="/activities" className="hover:text-brand-primary transition-colors">Activities</Link></li>
               <li><Link to="/impact" className="hover:text-brand-primary transition-colors">Impact & Ranks</Link></li>
@@ -285,8 +302,8 @@ export default function Home() {
           </div>
 
           <div>
-            <h4 className="font-serif text-brand-white font-semibold mb-4 text-sm tracking-wider uppercase">NGO Collaboration</h4>
-            <ul className="space-y-2 text-xs text-brand-bg/70">
+            <h4 className="font-serif text-white font-semibold mb-5 text-sm tracking-wider uppercase">NGO Collaboration</h4>
+            <ul className="space-y-3 text-xs text-[#BDBDBD]">
               <li><Link to="/register" className="hover:text-brand-primary transition-colors">Register as Partner NGO</Link></li>
               <li><a href="#" className="hover:text-brand-primary transition-colors">Event Hosting Guidelines</a></li>
               <li><a href="#" className="hover:text-brand-primary transition-colors">CSR Matching Portal</a></li>
@@ -295,9 +312,9 @@ export default function Home() {
           </div>
 
           <div>
-            <h4 className="font-serif text-brand-white font-semibold mb-4 text-sm tracking-wider uppercase">Contact</h4>
-            <ul className="space-y-2 text-xs text-brand-bg/60">
-              <li className="flex items-center gap-1"><MapPin size={12} /> Bangalore, India</li>
+            <h4 className="font-serif text-white font-semibold mb-5 text-sm tracking-wider uppercase">Contact</h4>
+            <ul className="space-y-3 text-xs text-[#CFCFCF]">
+              <li className="flex items-center gap-2"><MapPin size={12} className="text-white" /> Bangalore, India</li>
               <li>support@kartavyamithra.org</li>
               <li>+91 90000 80000</li>
             </ul>
@@ -305,12 +322,12 @@ export default function Home() {
 
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-brand-accent/10 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-bg/45 gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-[#CFCFCF] gap-4">
           <span>&copy; {new Date().getFullYear()} KartavyaMithra. All rights reserved. Built for Social Upliftment.</span>
-          <div className="flex gap-4">
-            <a href="#" className="hover:underline">Privacy Policy</a>
-            <a href="#" className="hover:underline">Terms of Use</a>
-            <a href="#" className="hover:underline">FAQs</a>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-brand-primary transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-brand-primary transition-colors">Terms of Use</a>
+            <a href="#" className="hover:text-brand-primary transition-colors">FAQs</a>
           </div>
         </div>
       </footer>

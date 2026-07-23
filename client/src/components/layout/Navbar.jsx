@@ -26,27 +26,29 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   const linkClass = (path) => `
-    relative py-2 px-1 text-sm font-medium transition-colors duration-200
-    ${isActive(path) ? 'text-brand-primary font-semibold' : 'text-brand-dark hover:text-brand-primary'}
-  `;
+  relative py-2 px-1.5 text-[15px] font-semibold transition-colors duration-200
+  ${isActive(path)
+    ? 'text-brand-primary'
+    : 'text-brand-dark hover:text-brand-primary'}
+`;
 
   return (
-    <nav className="sticky top-0 z-50 bg-brand-bg/70 backdrop-blur-md border-b border-brand-accent/40 shadow-[0_6px_30px_-18px_rgba(201,106,40,0.25)]">
+   <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
 
           
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="p-2 bg-brand-primary rounded-xl text-brand-white">
-                <Award size={22} />
-              </span>
-              <span className="font-serif text-2xl font-bold tracking-tight text-brand-dark">
-                Kartavya<span className="text-brand-primary">Mithra</span>
-              </span>
-            </Link>
-          </div>
+          <div className="flex items-center gap-3">
+  <div className="w-10 h-10 rounded-xl bg-[#C96A28] flex items-center justify-center shadow-md">
+    <Award size={20} className="text-white" />
+  </div>
+
+  <h1 className="font-serif text-4xl font-bold tracking-tight">
+    <span className="text-[#2D2A26]">Kartavya</span>
+    <span className="text-[#C96A28]">Mithra</span>
+  </h1>
+</div>
 
           {/* Desktop Links */}
           <div className="hidden md:flex space-x-8 items-center">
@@ -54,10 +56,9 @@ export default function Navbar() {
             <Link to="/communities" className={linkClass('/communities')}>Communities</Link>
             <Link to="/activities" className={linkClass('/activities')}>Activities</Link>
             <Link to="/impact" className={linkClass('/impact')}>Impact</Link>
-            {/* Spec-required static links (routes may be handled elsewhere in the app) */}
-            <Link to="/about" className={linkClass('/about')}>About</Link>
-          
-
+            {isAuthenticated && (
+              <Link to="/dashboard" className={linkClass('/dashboard')}>Dashboard</Link>
+            )}
           </div>
 
           {/* Desktop Right Panel */}
@@ -71,9 +72,11 @@ export default function Navbar() {
                       setNotifDropdownOpen(!notifDropdownOpen);
                       setProfileDropdownOpen(false);
                     }}
-                    className="p-2 text-brand-dark hover:text-brand-primary rounded-full hover:bg-brand-accent/40 transition-colors"
+                    className="p-2 text-[#6B7280]/90 hover:text-[#C96A28] rounded-full hover:bg-brand-accent/40 transition-all duration-300 ease-in-out hover:scale-105"
                   >
-                    <Bell size={20} />
+                    <Bell size={20} className="text-[#6B7280] opacity-90 transition-all duration-300 ease-in-out hover:text-[#C96A28] hover:scale-105" />
+
+
                     {unreadCount > 0 && (
                       <span className="absolute top-1 right-1 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-brand-white bg-brand-primary rounded-full">
                         {unreadCount}
@@ -192,8 +195,8 @@ export default function Navbar() {
                   Login
                 </Link>
                 <Link 
-                  to="/register"
-                  className="px-4 py-2 text-sm font-semibold bg-brand-primary text-brand-white rounded-xl hover:bg-brand-primary/90 transition-all shadow-sm shadow-brand-primary/20"
+                  to="/register" 
+                  className="px-4 py-2 text-sm font-semibold bg-[#C96A28] text-white rounded-xl hover:bg-[#C96A28]/90 transition-all shadow-sm shadow-[#C96A28]/20"
                 >
                   Register
                 </Link>

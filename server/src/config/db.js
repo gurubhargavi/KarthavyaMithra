@@ -1,220 +1,158 @@
+const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
-const admin = require('./firebaseAdmin');
+const User = require('../models/User');
+const Community = require('../models/Community');
+const Activity = require('../models/Activity');
+const Participation = require('../models/Participation');
+const Notification = require('../models/Notification');
 require('dotenv').config();
 
-
-let db;
-let isFirebase = false;
-
-// Path for local database fallback
-const dbPath = path.join(__dirname, '..', 'data', 'db.json');
-
-// Ensure data folder exists
-const dataDir = path.join(__dirname, '..', 'data');
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
-}
-
-// Initial mockup data
-const initialData = {
-  users: [
-    {
-      uid: "user-1",
-      email: "leader@kartavya.org",
-      passwordHash: "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
-      name: "Aditya Sharma",
-      bio: "Youth Community Leader passionate about education and rural development.",
-      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
-      skills: ["Teaching", "Public Speaking", "Event Management"],
-      interests: ["Education", "Rural Development", "Sports"],
-      role: "Community Leader",
-      rank: "Gold",
-      badges: ["Community Starter", "Education Mentor", "Consistency Star"],
-      impactScore: 420,
-      volunteerHours: 35
-    },
-    {
-      uid: "user-2",
-      email: "ngo@impact.org",
-      passwordHash: "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
-      name: "Green Earth NGO",
-      bio: "An organization dedicated to environmental sustainability and conservation efforts.",
-      avatar: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=150",
-      skills: ["Environmental Science", "Afforestation", "Waste Management"],
-      interests: ["Environment", "Technology"],
-      role: "NGO",
-      rank: "Platinum",
-      badges: ["Volunteer Hero", "Green Champion", "Impact Leader"],
-      impactScore: 850,
-      volunteerHours: 120
-    },
-    {
-      uid: "user-3",
-      email: "volunteer@gmail.com",
-      passwordHash: "$2a$10$X8Ld12K/f2wJ.BSc4h1vOe2M9v2u9W2f.K61hQ6yv/3p5q0K1L5i2",
-      name: "Rohan Patel",
-      bio: "Undergrad student looking to contribute to local clean-up and teaching initiatives.",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
-      skills: ["Basic Coding", "Mentoring"],
-      interests: ["Education", "Environment", "Health"],
-      role: "User",
-      rank: "Silver",
-      badges: ["Volunteer Hero"],
-      impactScore: 180,
-      volunteerHours: 15
-    }
-  ],
-  communities: [],
-  activities: [],
-  participations: [],
-  notifications: [],
-  achievements: []
+const modelMap = {
+  users: User,
+  communities: Community,
+  activities: Activity,
+  participations: Participation,
+  notifications: Notification
 };
 
-// Check if Firebase Service Account credentials are provided in .env
-const hasFirebaseConfig =
-  process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
-  process.env.FIREBASE_SERVICE_ACCOUNT_PATH ||
-  process.env.FIREBASE_PROJECT_ID;
-
-
-if (hasFirebaseConfig) {
+const connectDb = async () => {
+  const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/kartavyamithra';
   try {
-    // Reuse the already-initialized Firebase Admin SDK from firebaseAdmin.js
-    // This avoids duplicate initialization with mismatched credentials/projects.
-    db = admin.firestore();
-    isFirebase = true;
-    console.log("Database initialized in FIREBASE mode.");
-  } catch (error) {
-    console.error("Failed to access Firebase Firestore, falling back to Local JSON database.", error);
-    setupLocalDb();
+    console.log(`Connecting to MongoDB at: ${mongoUri}...`);
+    await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 3000 });
+    console.log('Connected to MongoDB successfully.');
+    await seedDatabase();
+  } catch (err) {
+    console.warn(`Failed to connect to MongoDB at ${mongoUri}: ${err.message}`);
+    console.log('Falling back to MongoMemoryServer (In-Memory Database) for development...');
+    try {
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      const mongoServer = await MongoMemoryServer.create();
+      const inMemoryUri = mongoServer.getUri();
+      console.log(`MongoMemoryServer started at: ${inMemoryUri}`);
+      await mongoose.connect(inMemoryUri);
+      console.log('Connected to MongoMemoryServer successfully.');
+      await seedDatabase();
+    } catch (memErr) {
+      console.error('Failed to initialize MongoMemoryServer:', memErr.message);
+      process.exit(1);
+    }
   }
-} else {
-  console.log("No Firebase config detected. Initializing database in LOCAL MOCK mode.");
-  setupLocalDb();
-}
+};
 
-
-function setupLocalDb() {
-  if (!fs.existsSync(dbPath)) {
-    fs.writeFileSync(dbPath, JSON.stringify(initialData, null, 2), 'utf8');
-  }
-  isFirebase = false;
-}
-
-// Local File Helper Functions
-function readLocalDb() {
+const seedDatabase = async () => {
   try {
+    const dbPath = path.join(__dirname, '..', 'data', 'db.json');
+    if (!fs.existsSync(dbPath)) {
+      console.log(`db.json not found at ${dbPath}, skipping seed.`);
+      return;
+    }
+
     const raw = fs.readFileSync(dbPath, 'utf8');
-    return JSON.parse(raw);
-  } catch (e) {
-    return initialData;
+    const data = JSON.parse(raw);
+
+    // Seed users
+    if (data.users && (await User.countDocuments()) === 0) {
+      console.log('Seeding users to MongoDB...');
+      await User.insertMany(data.users);
+    }
+
+    // Seed communities
+    if (data.communities && (await Community.countDocuments()) === 0) {
+      console.log('Seeding communities to MongoDB...');
+      await Community.insertMany(data.communities);
+    }
+
+    // Seed activities
+    if (data.activities && (await Activity.countDocuments()) === 0) {
+      console.log('Seeding activities to MongoDB...');
+      await Activity.insertMany(data.activities);
+    }
+
+    // Seed participations
+    if (data.participations && (await Participation.countDocuments()) === 0) {
+      console.log('Seeding participations to MongoDB...');
+      await Participation.insertMany(data.participations);
+    }
+
+    // Seed notifications
+    if (data.notifications && (await Notification.countDocuments()) === 0) {
+      console.log('Seeding notifications to MongoDB...');
+      await Notification.insertMany(data.notifications);
+    }
+
+    console.log('Database seeding checks completed successfully.');
+  } catch (err) {
+    console.error('Database seeding failed:', err.message);
   }
-}
+};
 
-function writeLocalDb(data) {
-  fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), 'utf8');
-}
-
-// Unified Database API
 const dbApi = {
-  isFirebase: () => isFirebase,
+  isFirebase: () => false,
 
   getCollection: async (collectionName) => {
-    if (isFirebase) {
-      const snapshot = await db.collection(collectionName).get();
-      const list = [];
-      snapshot.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
-      return list;
-    } else {
-      const data = readLocalDb();
-      return data[collectionName] || [];
-    }
+    const Model = modelMap[collectionName];
+    if (!Model) return [];
+    return await Model.find({}).lean();
   },
 
   getDocument: async (collectionName, docId) => {
-    if (isFirebase) {
-      const doc = await db.collection(collectionName).doc(docId).get();
-      return doc.exists ? { id: doc.id, ...doc.data() } : null;
-    } else {
-      const data = readLocalDb();
-      const list = data[collectionName] || [];
-      const keyField = collectionName === 'users' ? 'uid' : 'id';
-      return list.find(item => item[keyField] === docId) || null;
-    }
+    const Model = modelMap[collectionName];
+    if (!Model) return null;
+    const keyField = collectionName === 'users' ? 'uid' : 'id';
+    return await Model.findOne({ [keyField]: docId }).lean();
   },
 
   setDocument: async (collectionName, docId, docData) => {
-    if (isFirebase) {
-      await db.collection(collectionName).doc(docId).set(docData, { merge: true });
-      return { id: docId, ...docData };
+    const Model = modelMap[collectionName];
+    if (!Model) return null;
+    const keyField = collectionName === 'users' ? 'uid' : 'id';
+    
+    let doc = await Model.findOne({ [keyField]: docId });
+    if (doc) {
+      Object.assign(doc, docData);
+      await doc.save();
     } else {
-      const data = readLocalDb();
-      if (!data[collectionName]) data[collectionName] = [];
-      
-      const keyField = collectionName === 'users' ? 'uid' : 'id';
-      const idx = data[collectionName].findIndex(item => item[keyField] === docId);
-      
-      const newDoc = { [keyField]: docId, ...docData };
-      if (idx !== -1) {
-        data[collectionName][idx] = { ...data[collectionName][idx], ...docData };
-      } else {
-        data[collectionName].push(newDoc);
-      }
-      writeLocalDb(data);
-      return newDoc;
+      doc = new Model({ [keyField]: docId, ...docData });
+      await doc.save();
     }
+    return doc.toObject();
   },
 
   addDocument: async (collectionName, docData) => {
-    if (isFirebase) {
-      const docRef = await db.collection(collectionName).add(docData);
-      return { id: docRef.id, ...docData };
-    } else {
-      const data = readLocalDb();
-      if (!data[collectionName]) data[collectionName] = [];
-      
-      const id = `${collectionName.slice(0, 3)}-${Date.now()}`;
-      const newDoc = { id, ...docData };
-      data[collectionName].push(newDoc);
-      writeLocalDb(data);
-      return newDoc;
+    const Model = modelMap[collectionName];
+    if (!Model) return null;
+    const keyField = collectionName === 'users' ? 'uid' : 'id';
+    
+    if (!docData[keyField]) {
+      docData[keyField] = `${collectionName.slice(0, 3)}-${Date.now()}`;
     }
+    const doc = new Model(docData);
+    await doc.save();
+    return doc.toObject();
   },
 
   updateDocument: async (collectionName, docId, docData) => {
-    if (isFirebase) {
-      await db.collection(collectionName).doc(docId).update(docData);
-      return { id: docId, ...docData };
-    } else {
-      const data = readLocalDb();
-      const list = data[collectionName] || [];
-      const keyField = collectionName === 'users' ? 'uid' : 'id';
-      const idx = list.findIndex(item => item[keyField] === docId);
-      
-      if (idx !== -1) {
-        list[idx] = { ...list[idx], ...docData };
-        writeLocalDb(data);
-        return list[idx];
-      }
+    const Model = modelMap[collectionName];
+    if (!Model) return null;
+    const keyField = collectionName === 'users' ? 'uid' : 'id';
+    
+    const doc = await Model.findOne({ [keyField]: docId });
+    if (!doc) {
       throw new Error(`Document with id ${docId} not found in ${collectionName}`);
     }
+    Object.assign(doc, docData);
+    await doc.save();
+    return doc.toObject();
   },
 
   deleteDocument: async (collectionName, docId) => {
-    if (isFirebase) {
-      await db.collection(collectionName).doc(docId).delete();
-      return true;
-    } else {
-      const data = readLocalDb();
-      const list = data[collectionName] || [];
-      const keyField = collectionName === 'users' ? 'uid' : 'id';
-      const filtered = list.filter(item => item[keyField] !== docId);
-      data[collectionName] = filtered;
-      writeLocalDb(data);
-      return true;
-    }
+    const Model = modelMap[collectionName];
+    if (!Model) return false;
+    const keyField = collectionName === 'users' ? 'uid' : 'id';
+    await Model.deleteOne({ [keyField]: docId });
+    return true;
   },
 
   queryCollection: async (collectionName, filterFn) => {
@@ -224,3 +162,4 @@ const dbApi = {
 };
 
 module.exports = dbApi;
+module.exports.connectDb = connectDb;

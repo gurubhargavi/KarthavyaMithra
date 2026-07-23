@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
-import { UserPlus, ArrowRight, BookOpen, Leaf, Stethoscope, Dumbbell, Laptop, UserCheck, Flame } from 'lucide-react';
+import { UserPlus, ArrowRight, BookOpen, Leaf, Stethoscope, Dumbbell, Laptop, UserCheck } from 'lucide-react';
 
 const CATEGORIES = [
   { id: 'Education', icon: BookOpen },
@@ -19,9 +19,10 @@ export default function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('User'); // User, Community Leader, NGO
-  const [skills, setSkills] = useState('');
   const [selectedInterests, setSelectedInterests] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [skills, setSkills] = useState('');
+
   const [error, setError] = useState(null);
   
   const navigate = useNavigate();
@@ -159,7 +160,7 @@ export default function Register() {
                     onClick={() => handleInterestToggle(cat.id)}
                     className={`flex items-center gap-1.5 p-2 rounded-xl border text-xs font-medium transition-all ${
                       isSelected 
-                        ? 'bg-brand-primary/10 border-brand-primary text-brand-primary' 
+                        ? 'bg-[#C96A28]/10 border-brand-primary text-brand-primary' 
                         : 'bg-brand-bg border-brand-accent text-brand-dark/85 hover:bg-brand-accent/20'
                     }`}
                   >

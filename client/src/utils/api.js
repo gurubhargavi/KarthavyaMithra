@@ -47,6 +47,14 @@ export const api = {
       return handleResponse(response);
     },
 
+    logout: async () => {
+      const response = await fetch(`${API_BASE_URL}/auth/logout`, {
+        method: 'POST',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
     getProfile: async () => {
       const response = await fetch(`${API_BASE_URL}/auth/profile`, {
         method: 'GET',
@@ -89,6 +97,23 @@ export const api = {
         method: 'POST',
         headers: getHeaders(),
         body: JSON.stringify(communityData),
+      });
+      return handleResponse(response);
+    },
+
+    update: async (id, data) => {
+      const response = await fetch(`${API_BASE_URL}/communities/${id}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify(data),
+      });
+      return handleResponse(response);
+    },
+
+    delete: async (id) => {
+      const response = await fetch(`${API_BASE_URL}/communities/${id}`, {
+        method: 'DELETE',
+        headers: getHeaders(),
       });
       return handleResponse(response);
     },
@@ -147,8 +172,33 @@ export const api = {
       return handleResponse(response);
     },
 
+    update: async (id, data) => {
+      const response = await fetch(`${API_BASE_URL}/activities/${id}`, {
+        method: 'PUT',
+        headers: getHeaders(),
+        body: JSON.stringify(data),
+      });
+      return handleResponse(response);
+    },
+
+    delete: async (id) => {
+      const response = await fetch(`${API_BASE_URL}/activities/${id}`, {
+        method: 'DELETE',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
     join: async (id) => {
       const response = await fetch(`${API_BASE_URL}/activities/${id}/join`, {
+        method: 'POST',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    leave: async (id) => {
+      const response = await fetch(`${API_BASE_URL}/activities/${id}/leave`, {
         method: 'POST',
         headers: getHeaders(),
       });
@@ -165,6 +215,76 @@ export const api = {
 
     getRecommendations: async () => {
       const response = await fetch(`${API_BASE_URL}/activities/recommendations`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+  },
+
+  // User API
+  user: {
+    dashboard: async () => {
+      const response = await fetch(`${API_BASE_URL}/user/dashboard`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    communities: async () => {
+      const response = await fetch(`${API_BASE_URL}/user/communities`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    activities: async () => {
+      const response = await fetch(`${API_BASE_URL}/user/activities`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    history: async () => {
+      const response = await fetch(`${API_BASE_URL}/user/history`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    stats: async (uid) => {
+      const response = await fetch(`${API_BASE_URL}/user/stats/${uid}`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+  },
+
+  // Impact API
+  impact: {
+    stats: async () => {
+      const response = await fetch(`${API_BASE_URL}/impact/stats`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    timeline: async () => {
+      const response = await fetch(`${API_BASE_URL}/impact/timeline`, {
+        method: 'GET',
+        headers: getHeaders(),
+      });
+      return handleResponse(response);
+    },
+
+    leaderboard: async () => {
+      const response = await fetch(`${API_BASE_URL}/impact/leaderboard`, {
         method: 'GET',
         headers: getHeaders(),
       });

@@ -159,16 +159,15 @@ export default function Dashboard() {
         animate={{ opacity: 1, y: 0 }}
         className="relative rounded-[2rem] overflow-hidden min-h-[200px]"
       >
-        <div className="absolute inset-0">
-          <img
-            src={dashboardIllustration}
-            alt="Dashboard hero"
-            className="w-full h-full object-contain rounded-[2rem]"
-            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/80 via-brand-dark/50 to-transparent" />
-        </div>
+          <div className="absolute inset-0 rounded-[2rem] overflow-hidden">
+            <img
+              src={dashboardIllustration}
+              alt="Dashboard hero"
+              className="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/80 via-brand-dark/50 to-transparent" />
+          </div>
         <div className="relative z-10 p-8 md:p-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/20 backdrop-blur-sm border border-brand-primary/30 mb-4">
             <Sparkles size={14} className="text-brand-primary" />

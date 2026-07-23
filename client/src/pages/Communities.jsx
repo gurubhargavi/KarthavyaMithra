@@ -253,65 +253,106 @@ export default function Communities() {
 
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-14 items-center">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="space-y-6">
-          <div className="inline-flex items-center gap-2 bg-brand-accent/50 text-brand-secondary px-4 py-1.5 rounded-full text-sm font-semibold backdrop-blur">
-            <Sparkles size={16} className="text-brand-primary" />
-            <span>Premium NGO-style communities, built for real-world impact</span>
+    <div className="relative overflow-x-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FFFDF9] to-[#FAF7F2]">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="space-y-7"
+    >
+      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5ECE3] border border-[#E7D7C8] text-[#6B5B4A] shadow-sm">
+        <Sparkles size={16} className="text-[#C96A28]" />
+        <span className="text-sm font-semibold">
+          Premium NGO-style communities, built for real-world impact
+        </span>
+      </div>
+
+      <h4 className="text-xl font-medium text-[#6B5B4A]">
+        Hello,{" "}
+        <span className="font-semibold text-[#2D2A26]">
+          {isAuthenticated ? user?.name : "Community Builder"}
+        </span>{" "}
+        👋
+      </h4>
+
+      <h1 className="font-serif text-[#2D2A26] font-bold leading-tight text-5xl lg:text-7xl">
+        Grow together,
+        <br />
+        <span className="italic text-[#C96A28]">serve locally</span>,
+        <br />
+        build impact
+      </h1>
+
+      <p className="max-w-xl text-lg leading-8 text-[#6B5B4A]">
+        Discover communities by name and category. Join inspiring local
+        initiatives, collaborate with passionate volunteers, chat with
+        members, and create meaningful social impact together.
+      </p>
+
+      <div className="flex flex-wrap gap-4 pt-2">
+
+        <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#E8DCCF] shadow-sm hover:shadow-md transition">
+          <Users size={18} className="text-[#C96A28]" />
+          <div>
+            <p className="text-xl font-bold text-[#2D2A26]">
+              {totalMembers}+
+            </p>
+            <p className="text-sm text-[#6B5B4A]">
+              Members
+            </p>
           </div>
+        </div>
 
-          <h4 className="text-lg md:text-xl font-medium text-brand-dark/80">
-            Hello, {isAuthenticated ? user?.name : 'Community Builder'} 👋
-          </h4>
-
-          <h1 className="text-4xl md:text-6xl font-bold font-serif leading-[1.06] text-brand-dark">
-            Grow together,
-            <br />
-            <span className="text-brand-primary italic">serve locally</span>,
-            <br />
-            build impact
-          </h1>
-
-          <p className="text-base md:text-lg text-brand-dark/70 font-normal leading-relaxed max-w-xl">
-            Discover communities by name and category—join, chat, and create meaningful change with trusted local leaders.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-accent/20 border border-brand-accent/30 backdrop-blur">
-              <Users size={16} className="text-brand-primary" />
-              <span className="text-sm font-semibold text-brand-dark">{totalMembers}+ Members</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-accent/20 border border-brand-accent/30 backdrop-blur">
-              <Calendar size={16} className="text-brand-primary" />
-              <span className="text-sm font-semibold text-brand-dark">{communities.length} Communities</span>
-            </div>
+        <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#E8DCCF] shadow-sm hover:shadow-md transition">
+          <Calendar size={18} className="text-[#C96A28]" />
+          <div>
+            <p className="text-xl font-bold text-[#2D2A26]">
+              {communities.length}
+            </p>
+            <p className="text-sm text-[#6B5B4A]">
+              Communities
+            </p>
           </div>
+        </div>
 
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={() => document.getElementById('communities-search')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-              className="px-6 py-3 font-semibold bg-brand-primary text-brand-white rounded-xl hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/10 transition-all duration-200 flex items-center gap-2"
-            >
-              <Search size={18} />
-              Search Communities
-            </button>
+      </div>
 
-            <button
-              onClick={() => {
-                if (!isAuthenticated) {
-                  alert('Please login to create communities!');
-                  return;
-                }
-                setShowCreateModal(true);
-              }}
-              className="px-6 py-3 font-semibold border border-brand-secondary/40 text-brand-secondary rounded-xl hover:bg-brand-accent/20 transition-all duration-200 flex items-center gap-2"
-            >
-              <Plus size={18} />
-              Create Community
-            </button>
-          </div>
-        </motion.div>
+      <div className="flex flex-wrap gap-4 pt-3">
+
+        <button
+          onClick={() =>
+            document
+              .getElementById("communities-search")
+              ?.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              })
+          }
+          className="flex items-center gap-2 rounded-xl bg-[#C96A28] px-6 py-3 text-white font-semibold shadow-lg hover:bg-[#B75D20] transition-all duration-300"
+        >
+          <Search size={18} />
+          Search Communities
+        </button>
+
+        <button
+          onClick={() => {
+            if (!isAuthenticated) {
+              alert('Please login to create communities!');
+              return;
+            }
+            setShowCreateModal(true);
+          }}
+          className="flex items-center gap-2 rounded-xl border border-[#C96A28] bg-white px-6 py-3 text-[#C96A28] font-semibold hover:bg-[#FFF4EB] transition-all duration-300"
+        >
+          <Plus size={18} />
+          Create Community
+        </button>
+
+      </div>
+
+    </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.08 }} className="relative">
           <div className="absolute inset-0 bg-brand-accent/20 blur-3xl -z-10 rounded-full scale-75" />
@@ -336,7 +377,7 @@ export default function Communities() {
         </motion.div>
       </section>
 
-      <section className="bg-brand-accent/30 py-16 border-y border-brand-accent/60">
+      <section className="bg-brand-accent/30 py-12 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Community Impact Stats</h2>
@@ -552,7 +593,7 @@ export default function Communities() {
                           if (!backendId) return;
                           handleJoinLeave(backendId, joined);
                         }}
-                        className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-brand-primary text-brand-white hover:bg-brand-primary/90 hover:shadow-lg hover:shadow-brand-primary/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-brand-primary text-white shadow-lg hover:bg-[#B75D20] disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {joined ? 'Leave' : 'Join'}
                       </button>

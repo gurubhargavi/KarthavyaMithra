@@ -111,7 +111,7 @@ export default function CommunityCard({ community, image, onJoin, onChat }) {
         <div className="flex flex-col gap-2 pt-1">
           <button
             onClick={() => onJoin?.(community?.id, isJoined)}
-            className="w-full rounded-xl px-3 py-2.5 text-sm font-semibold bg-brand-primary text-brand-white hover:bg-brand-primary/90 transition"
+            className="w-full rounded-xl px-3 py-2.5 text-sm font-semibold bg-brand-primary text-white shadow-lg hover:bg-[#B75D20] transition-all duration-300"
           >
             {isJoined ? 'Leave Community' : 'Join Community'}
           </button>

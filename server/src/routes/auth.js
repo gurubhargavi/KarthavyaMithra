@@ -6,6 +6,7 @@ const { authenticate } = require('../middlewares/auth');
 router.post('/login', authController.login);
 router.post('/register', authController.register);
 router.post('/sync', authController.sync);
+router.post('/logout', authenticate, authController.logout);
 router.get('/profile', authenticate, authController.getProfile);
 router.put('/profile', authenticate, authController.updateProfile);
 

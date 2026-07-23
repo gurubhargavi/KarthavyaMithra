@@ -1,45 +1,60 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema(
   {
+    uid: {
+      type: String,
+      required: true,
+      unique: true
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true
+    },
+    passwordHash: {
+      type: String,
+      required: true
+    },
     name: {
       type: String,
       required: true,
       trim: true
     },
-
-    email: {
-      type: String,
-      required: true,
-      unique: true,
-      lowercase: true
-    },
-
-    password: {
-      type: String,
-      required: true
-    },
-
-    role: {
-      type: String,
-      enum: ["Volunteer", "CommunityLeader", "NGO", "Admin"],
-      default: "Volunteer"
-    },
-
-    avatar: {
-      type: String,
-      default: ""
-    },
-
     bio: {
       type: String,
-      default: ""
+      default: ''
     },
-
-    skills: [String],
-
-    interests: [String],
-
+    avatar: {
+      type: String,
+      default: ''
+    },
+    skills: {
+      type: [String],
+      default: []
+    },
+    interests: {
+      type: [String],
+      default: []
+    },
+    role: {
+      type: String,
+      default: 'User' // 'User', 'Community Leader', 'NGO', 'Admin'
+    },
+    rank: {
+      type: String,
+      default: 'Silver' // 'Bronze', 'Silver', 'Gold', 'Platinum'
+    },
+    badges: {
+      type: [String],
+      default: []
+    },
+    impactScore: {
+      type: Number,
+      default: 0
+    },
     volunteerHours: {
       type: Number,
       default: 0
@@ -50,4 +65,4 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("User", userSchema);
+module.exports = mongoose.model('User', userSchema);

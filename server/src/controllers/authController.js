@@ -80,7 +80,11 @@ const register = async (req, res) => {
       volunteerHours: 0
     };
 
-    await dbApi.addDocument('users', newUser);
+    const savedUser = await dbApi.addDocument('users', newUser);
+console.log("Saved User:", savedUser);
+const verifyUser = await dbApi.getDocument("users", newUser.uid);
+console.log("Verify User:", verifyUser);
+
     const token = buildToken(newUser);
     return res.status(201).json({ token, user: sanitizeUser(newUser) });
   } catch (err) {

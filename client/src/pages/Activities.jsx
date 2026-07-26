@@ -301,22 +301,22 @@ export default function Activities() {
 
   return (
     <div className="relative overflow-x-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FFFDF9] to-[#FAF7F2]">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-8 md:pt-6 md:pb-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="space-y-7"
+      className="space-y-4"
     >
-      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5ECE3] border border-[#E7D7C8] text-[#6B5B4A] shadow-sm">
+      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDF9F5] border border-[#D8D3CC] text-[#6B5B4A] shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
         <Sparkles size={16} className="text-[#C96A28]" />
         <span className="text-sm font-semibold">
           Impact-driven activities, built for real-world volunteering
         </span>
       </div>
 
-      <h4 className="text-xl font-medium text-[#6B5B4A]">
+      <h4 className="text-lg md:text-xl font-bold font-serif text-brand-dark">
         Hello,{" "}
         <span className="font-semibold text-[#2D2A26]">
           {isAuthenticated ? user?.name : "Volunteer"}
@@ -324,7 +324,7 @@ export default function Activities() {
         👋
       </h4>
 
-      <h1 className="font-serif text-[#2D2A26] font-bold leading-tight text-5xl lg:text-7xl">
+      <h1 className="font-serif text-[#2D2A26] font-bold leading-tight text-4xl md:text-6xl leading-[1.1] font-bold font-serif">
         Find your next,
         <br />
         <span className="italic text-[#C96A28]">hands-on</span>,
@@ -332,11 +332,16 @@ export default function Activities() {
         make a local impact
       </h1>
 
-      <p className="max-w-xl text-lg leading-8 text-[#6B5B4A]">
-        Explore activities by category, reserve your spot, track volunteer progress, and collaborate with passionate changemakers to create meaningful social impact together.
-      </p>
+      <p
+  className="mt-4 max-w-xl text-[22px] leading-9 text-[#6B5B4A] italic"
+  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+>
+  Every activity is a chance to brighten someone's day.
+  Take a small step today, create meaningful memories,
+  and let your kindness inspire lasting change.
+</p>
 
-      <div className="flex flex-wrap gap-4 pt-2">
+      <div className="flex flex-wrap gap-4 pt-1">
 
         <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#E8DCCF] shadow-sm hover:shadow-md transition">
           <Users size={18} className="text-[#C96A28]" />
@@ -364,7 +369,7 @@ export default function Activities() {
 
       </div>
 
-      <div className="flex flex-wrap gap-4 pt-3">
+      <div className="flex flex-wrap gap-4 pt-2">
 
         <button
           onClick={() =>
@@ -393,7 +398,7 @@ export default function Activities() {
             }
             setShowCreate(true);
           }}
-          className="flex items-center gap-2 rounded-xl border border-[#C96A28] bg-white px-6 py-3 text-[#C96A28] font-semibold hover:bg-[#FFF4EB] transition-all duration-300"
+          className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#2D2A26] bg-white px-6 py-3 text-[#2D2A26] font-semibold hover:bg-[#FFF4EB] hover:border-[#C96A28] hover:text-[#C96A28] transition-all duration-300"
         >
           <Plus size={18} />
           Create Activity
@@ -404,7 +409,7 @@ export default function Activities() {
     </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.08 }} className="relative">
-          <div className="absolute inset-0 bg-brand-accent/20 blur-3xl -z-10 rounded-full scale-75" />
+          <div className="absolute inset-0 bg-brand-accentCream opacity-40 blur-3xl scale-75 -z-10 rounded-full scale-75" />
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-3xl overflow-hidden border-4 border-brand-white bg-gradient-to-br from-brand-accent/20 to-brand-primary/10 shadow-xl">
               <img
@@ -426,7 +431,7 @@ export default function Activities() {
         </motion.div>
       </section>
 
-      <section className="bg-brand-accent/30 py-12 border-y border-brand-accent/60">
+      <section className="bg-brand-accent/30 py-8 border-y border-brand-accent/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-serif text-brand-dark">Activity Impact Overview</h2>
@@ -592,15 +597,13 @@ export default function Activities() {
                       <button
                         onClick={() => handleJoinLeave(activity)}
                         disabled={completed || isPending}
-                        className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-1.5
-                          ${completed
-                            ? 'bg-brand-dark/8 text-brand-dark/35 cursor-not-allowed'
-                            : isPending
-                              ? 'opacity-60 cursor-wait bg-brand-accent/30 text-brand-dark/60'
-                              : joined
-                                ? 'bg-brand-primary text-white shadow-lg hover:bg-[#B75D20]'
-                                : 'bg-brand-primary text-white shadow-lg hover:bg-[#B75D20]'
-                          }`}
+                        className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg
+${
+  joined
+    ? "bg-[#C96A28] hover:bg-[#B75D20] text-white"
+    : "bg-[#C96A28] hover:bg-[#B75D20] text-white"
+}
+disabled:opacity-50 disabled:cursor-not-allowed`}
                       >
                         {completed ? (
                           <><CheckCircle2 size={14} /> Completed</>

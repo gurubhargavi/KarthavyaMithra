@@ -166,20 +166,22 @@ export default function Dashboard() {
               className="w-full h-full object-cover"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/80 via-brand-dark/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#2D2A26]/55 via-[#2D2A26]/25 to-transparent" />
           </div>
         <div className="relative z-10 p-8 md:p-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/20 backdrop-blur-sm border border-brand-primary/30 mb-4">
-            <Sparkles size={14} className="text-brand-primary" />
-            <span className="text-xs font-semibold text-brand-primary uppercase tracking-wider">Dashboard</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md backdrop-blur-sm border border-brand-primary/30 mb-4">
+            <Sparkles size={14} className="text-white" />
+            <span className="text-xs font-semibold text-white uppercase tracking-wider">Dashboard</span>
           </div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold text-brand-white">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
               Welcome back, {user?.name?.split(' ')[0]} 👋
             </h1>
 
-          <p className="mt-2 text-base text-brand-accent/80 max-w-lg">
-            Here's your impact dashboard. Track your volunteer hours, achievements, and community involvement.
-          </p>
+          <p className="mt-3 text-lg text-white/95 max-w-xl leading-8">
+  Every hour you give creates a story of hope.
+  Watch your journey, celebrate your milestones,
+  and see the lives you're changing.
+</p>
         </div>
       </motion.div>
 

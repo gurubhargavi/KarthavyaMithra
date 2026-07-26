@@ -27,12 +27,21 @@ const authenticate = async (req, res, next) => {
       return res.status(401).json({ error: 'Invalid token' });
     }
 
-    const userProfile = await dbApi.getDocument('users', decoded.uid);
-    if (!userProfile) {
-      return res.status(401).json({ error: 'User not found' });
-    }
+    console.log("Decoded UID:", decoded.uid);
 
-    req.user = userProfile;
+console.log("Decoded UID:", decoded.uid);
+
+const user = await dbApi.getDocument("users", decoded.uid);
+
+console.log("User Lookup Result:", user);
+
+console.log("User Found:", user);
+
+if (!user) {
+  return res.status(401).json({ error: "User not found" });
+}
+
+    req.user = user;
     return next();
   } catch (err) {
     console.error('Auth middleware error:', err.message);

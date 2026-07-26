@@ -246,30 +246,30 @@ export default function Communities() {
 
   // Derive stable join state for the featured (UI) cards.
   // Backend communities are loaded in `communities` with real ids.
-  const featuredBackendIndex = React.useMemo(() => {
-    if (!Array.isArray(communities) || communities.length === 0) return new Map();
-    return new Map(communities.map((c) => [c.id, c]));
-  }, [communities]);
+const featuredBackendIndex = React.useMemo(() => {
+  if (!Array.isArray(communities) || communities.length === 0) return new Map();
+  return new Map(communities.map((c) => [c.id, c]));
+}, [communities]);
 
 
   return (
     <div className="relative overflow-x-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FFFDF9] to-[#FAF7F2]">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className="space-y-7"
+      className="space-y-6"
     >
-      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5ECE3] border border-[#E7D7C8] text-[#6B5B4A] shadow-sm">
+      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDF9F5] border border-[#D8D3CC] text-[#6B5B4A] shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
         <Sparkles size={16} className="text-[#C96A28]" />
         <span className="text-sm font-semibold">
           Premium NGO-style communities, built for real-world impact
         </span>
       </div>
 
-      <h4 className="text-xl font-medium text-[#6B5B4A]">
+      <h4 className="text-lg font-medium text-[#6B5B4A]">
         Hello,{" "}
         <span className="font-semibold text-[#2D2A26]">
           {isAuthenticated ? user?.name : "Community Builder"}
@@ -277,7 +277,7 @@ export default function Communities() {
         👋
       </h4>
 
-      <h1 className="font-serif text-[#2D2A26] font-bold leading-tight text-5xl lg:text-7xl">
+      <h1 className="font-serif text-[#2D2A26] font-bold leading-[1.05] text-5xl lg:text-6xl">
         Grow together,
         <br />
         <span className="italic text-[#C96A28]">serve locally</span>,
@@ -285,13 +285,16 @@ export default function Communities() {
         build impact
       </h1>
 
-      <p className="max-w-xl text-lg leading-8 text-[#6B5B4A]">
-        Discover communities by name and category. Join inspiring local
-        initiatives, collaborate with passionate volunteers, chat with
-        members, and create meaningful social impact together.
-      </p>
+      <p
+  className="mt-4 max-w-xl text-[22px] leading-9 text-[#6B5B4A] italic"
+  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+>
+  Find people who care about the same things you do.
+  Laugh together, learn together, lend a helping hand,
+  and make every small act of kindness count.
+</p>
 
-      <div className="flex flex-wrap gap-4 pt-2">
+      <div className="flex flex-wrap gap-4 pt-1">
 
         <div className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#E8DCCF] shadow-sm hover:shadow-md transition">
           <Users size={18} className="text-[#C96A28]" />
@@ -319,44 +322,46 @@ export default function Communities() {
 
       </div>
 
-      <div className="flex flex-wrap gap-4 pt-3">
+      <div className="flex flex-wrap gap-4 pt-0">
 
-        <button
-          onClick={() =>
-            document
-              .getElementById("communities-search")
-              ?.scrollIntoView({
-                behavior: "smooth",
-                block: "center",
-              })
-          }
-          className="flex items-center gap-2 rounded-xl bg-[#C96A28] px-6 py-3 text-white font-semibold shadow-lg hover:bg-[#B75D20] transition-all duration-300"
-        >
-          <Search size={18} />
-          Search Communities
-        </button>
+  {/* Search Communities Button */}
+  <button
+    onClick={() =>
+      document
+        .getElementById("communities-search")
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        })
+    }
+    className="flex items-center justify-center gap-2 rounded-xl bg-[#C96A28] px-6 py-3 min-w-[220px] text-white font-semibold shadow-lg hover:bg-[#B75D20] transition-all duration-300"
+  >
+    <Search size={18} />
+    <span>Search Communities</span>
+  </button>
 
-        <button
-          onClick={() => {
-            if (!isAuthenticated) {
-              alert('Please login to create communities!');
-              return;
-            }
-            setShowCreateModal(true);
-          }}
-          className="flex items-center gap-2 rounded-xl border border-[#C96A28] bg-white px-6 py-3 text-[#C96A28] font-semibold hover:bg-[#FFF4EB] transition-all duration-300"
-        >
-          <Plus size={18} />
-          Create Community
-        </button>
+  {/* Create Community Button */}
+  <button
+    onClick={() => {
+      if (!isAuthenticated) {
+        alert("Please login to create communities!");
+        return;
+      }
+      setShowCreateModal(true);
+    }}
+    className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#2D2A26] bg-white px-6 py-3 min-w-[220px] text-[#2D2A26] font-semibold shadow-sm hover:bg-[#FFF4EB] hover:border-[#C96A28] hover:text-[#C96A28] transition-all duration-300"
+  >
+    <Plus size={18} />
+    <span>Create Community</span>
+  </button>
 
-      </div>
+</div>
 
     </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.08 }} className="relative">
           <div className="absolute inset-0 bg-brand-accent/20 blur-3xl -z-10 rounded-full scale-75" />
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <div className="rounded-3xl overflow-hidden border-4 border-brand-white bg-gradient-to-br from-brand-accent/20 to-brand-primary/10 shadow-xl">
               <img
                 src={communityImages[0]}
@@ -365,7 +370,7 @@ export default function Communities() {
                 loading="lazy"
               />
             </div>
-            <div className="rounded-[2.2rem] overflow-hidden border-4 border-brand-white bg-gradient-to-br from-brand-accent/20 to-brand-primary/10 shadow-xl mt-8">
+            <div className="rounded-[2.2rem] overflow-hidden border-4 border-brand-white bg-gradient-to-br from-brand-accent/20 to-brand-primary/10 shadow-xl mt-5">
               <img
                 src={communityImages[1]}
                 alt="Community illustration"
@@ -534,10 +539,11 @@ export default function Communities() {
 
               // Fallback: if backend doesn't have these hardcoded IDs, bind join/leave to the first 6 backend communities.
               const fallbackBackend = Array.isArray(sortedCommunities)
-                ? sortedCommunities.find((x) => x?.name === c.name) || sortedCommunities.find(Boolean)
+                ? sortedCommunities.find((x) => x?.name === c.name) 
                 : null;
 
               const backendId = serverCommunity?.id || fallbackBackend?.id;
+              
 
               // Use the backend community by resolved id (more reliable than using fallback object).
               const joinedSource = backendId ? featuredBackendIndex.get(backendId) : null;
@@ -593,7 +599,13 @@ export default function Communities() {
                           if (!backendId) return;
                           handleJoinLeave(backendId, joined);
                         }}
-                        className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-brand-primary text-white shadow-lg hover:bg-[#B75D20] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg
+${
+  joined
+    ? "bg-[#C96A28] hover:bg-[#B75D20] text-white"
+    : "bg-[#C96A28] hover:bg-[#B75D20] text-white"
+}
+disabled:opacity-50 disabled:cursor-not-allowed`}
                       >
                         {joined ? 'Leave' : 'Join'}
                       </button>

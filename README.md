@@ -19,9 +19,7 @@
 
 </div>
 
-=======
 
-<<<<<<< HEAD
 ## 🤝 About the Project
 
 **KartavyaMithra** is a full-stack community engagement and volunteering platform built to connect **volunteers, NGOs, community leaders, and social organizations** in one place.
